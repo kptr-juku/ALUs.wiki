@@ -13,6 +13,10 @@ cmake -S . -B build-alus-devel -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECT
 ./alus-cal -i /data/S1-SLC/S1A_IW_SLC__1SDV_20260610T154755_20260610T154823_064909_082DF6_6B46.SAFE -o /data/processed/ -p VV -t sigma --dem /data/AUX/SRTM3/srtm_43_01.tif --dem /data/AUX/SRTM3/srtm_42_01.tif
 ```
 
+Calibration took around 20 seconds 
+Coherence around 3 minutes - because there was some huge delay before or during the starting of the coherence operator.
+The times can be long because of the PTX translation by the driver.
+
 # 05.06.2026
 Kickoff meeting see notes at meeting-notes-CT-EX2026D1431914-101-06-05-2026.pdf
 
