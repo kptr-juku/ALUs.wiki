@@ -1,0 +1,21 @@
+
+
+
+# 14.06.2026
+
+Burst based products via endpoint not in Copernicus Browser
+https://documentation.dataspace.copernicus.eu/APIs/Sentinel-1%20SLC%20Burst.html
+
+Managed to build and run calibration in the alus-devel docker image on driver version 580.
+
+```
+cmake -S . -B build-alus-devel -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES="86-real;86-virtual
+./alus-cal -i /data/S1-SLC/S1A_IW_SLC__1SDV_20260610T154755_20260610T154823_064909_082DF6_6B46.SAFE -o /data/processed/ -p VV -t sigma --dem /data/AUX/SRTM3/srtm_43_01.tif --dem /data/AUX/SRTM3/srtm_42_01.tif
+```
+
+# 05.06.2026
+Kickoff meeting see notes at meeting-notes-CT-EX2026D1431914-101-06-05-2026.pdf
+
+There is thrust used for coherence calculation. Newer SDKs embed thrust functionality into "CUDA C++ Core Libraries (CCCL)" which means that there must be changes.
+
+Proovi burst only S1 tootega ara parsida.
