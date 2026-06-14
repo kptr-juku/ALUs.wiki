@@ -17,6 +17,10 @@ Calibration took around 20 seconds
 Coherence around 3 minutes - because there was some huge delay before or during the starting of the coherence operator.
 The times can be long because of the PTX translation by the driver.
 
+Further tests:
+* Debug the issue https://github.com/cgi-estonia-space/ALUs/issues/43#issuecomment-2970441327
+* Try to run with alus-runtime by fetching the prebuilt binaries from the releases
+
 # 05.06.2026
 Kickoff meeting see notes at meeting-notes-CT-EX2026D1431914-101-06-05-2026.pdf
 
