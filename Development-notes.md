@@ -8,6 +8,10 @@ aws s3 cp --no-sign-request s3://copernicus-dem-30m/Copernicus_DSM_COG_10_N17_00
 ```
 The first port would be for Ubuntu 24 compilation.
 
+Next tasks:
+* Currently maharashtra coherence and virumaa calibration are being run locally, see what is the fastest way to make E2E run for all the prescribed tests locally
+* https://github.com/cgi-estonia-space/ALUs/issues/43#issuecomment-2970441327
+
 # 14.06.2026
 
 Burst based products via endpoint not in Copernicus Browser
