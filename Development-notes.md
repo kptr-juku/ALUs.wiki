@@ -16,6 +16,8 @@ Next tasks:
 * Currently maharashtra coherence and virumaa calibration are being run locally, see what is the fastest way to make E2E run for all the prescribed tests locally
 * https://github.com/cgi-estonia-space/ALUs/issues/43#issuecomment-2970441327
 
+With the Boost version 1.83 fixes think about dropping boost dependency wherever possible.
+
 # 14.06.2026
 
 Burst based products via endpoint not in Copernicus Browser
