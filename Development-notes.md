@@ -19,6 +19,9 @@ Next tasks:
 With the Boost version 1.83 fixes think about dropping boost dependency wherever possible:
 * filesystem lib should be available on newer C++ compilers, back in the day <filesystem> was still not mature
 
+Created a Ubuntu 24 noble setup and docker files to ALUs-platform. Fixed the [compilation issues](https://github.com/kptr-juku/ALUs/issues/2) for newer Boost 1.83 and GCC 13.
+Ran the same E2E tests with success.
+
 # 14.06.2026
 
 Burst based products via endpoint not in Copernicus Browser
