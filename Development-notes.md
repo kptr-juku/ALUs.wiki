@@ -1,5 +1,12 @@
 
+# 19.06.2026
 
+Setting up some of the E2E tests for the quality control. The Copernicus DEM files can be downloaded for maharashtra tests:
+```
+aws s3 cp --no-sign-request s3://copernicus-dem-30m/Copernicus_DSM_COG_10_N16_00_E073_00_DEM/Copernicus_DSM_COG_10_N16_00_E073_00_DEM.tif .
+aws s3 cp --no-sign-request s3://copernicus-dem-30m/Copernicus_DSM_COG_10_N17_00_E073_00_DEM/Copernicus_DSM_COG_10_N17_00_E073_00_DEM.tif .
+```
+The first port would be for Ubuntu 24 compilation.
 
 # 14.06.2026
 
