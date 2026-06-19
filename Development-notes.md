@@ -1,12 +1,16 @@
 
 # 19.06.2026
 
-Setting up some of the E2E tests for the quality control. The Copernicus DEM files can be downloaded for maharashtra tests:
+Setting up some of the E2E tests for the quality control. The Copernicus DEM files can be downloaded for Maharashtra tests:
 ```
 aws s3 cp --no-sign-request s3://copernicus-dem-30m/Copernicus_DSM_COG_10_N16_00_E073_00_DEM/Copernicus_DSM_COG_10_N16_00_E073_00_DEM.tif .
 aws s3 cp --no-sign-request s3://copernicus-dem-30m/Copernicus_DSM_COG_10_N17_00_E073_00_DEM/Copernicus_DSM_COG_10_N17_00_E073_00_DEM.tif .
 ```
-The first port would be for Ubuntu 24 compilation.
+
+```
+NIGHTLY_GOLDEN_DIR=/data/alus-golden/ubuntu20-build/ ./run_virumaa_calibration_chain_test.sh /data/S1-SLC/ /data/AUX/SRTM3/ /data/processed/
+NIGHTLY_GOLDEN_DIR=/data/alus-golden/ubuntu20-build/ ./run_maharashtra_coherence_test.sh /data/S1-SLC/ /data/AUX/COPDEM/ /data/AUX/S1ORB/ /data/processed/
+```
 
 Next tasks:
 * Currently maharashtra coherence and virumaa calibration are being run locally, see what is the fastest way to make E2E run for all the prescribed tests locally
