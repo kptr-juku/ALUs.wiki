@@ -1,3 +1,10 @@
+# 28.06.2026
+
+The ["too many resource requested issues"](https://github.com/kptr-juku/ALUs/issues/3) has been studied.
+
+Next, create the updated 12.9 CUDA SDK container then run E2E to compare the results. 
+
+After that s1tbx updates.
 
 # 19.06.2026
 
