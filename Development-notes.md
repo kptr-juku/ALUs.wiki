@@ -1,3 +1,47 @@
+# 03.07.2026
+
+Processing an example of S1D scene worked for coherence out of the box:
+```
+./alus-coh -r ~/JRC/ds-garden/S1-SLC/S1D_IW_SLC__1SDV_20260614T152007_20260614T152033_003234_005A51_C931.SAFE -s ~/JRC/ds-garden/S1-SLC/S1D_IW_SLC__1SDV_20260626T152007_20260626T152034_003409_00600E_0BC5.SAFE -o ~/JRC/ds-garden/processed --orbit_ref ~/JRC/ds-garden/AUX/RESORB/S1D_OPER_AUX_RESORB_OPOD_20260614T185311_V20260614T150655_20260614T182425.EOF --orbit_sec ~/JRC/ds-garden/AUX/RESORB/S1D_OPER_AUX_RESORB_OPOD_20260626T185819_V20260626T150656_20260626T182426.EOF -p VV --dem "/home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N48_00_E035_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N48_00_E037_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N48_00_E039_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N49_00_E036_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N49_00_E038_00_DEM.tif /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N48_00_E036_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N48_00_E038_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N49_00_E035_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N49_00_E037_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N49_00_E039_00_DEM.tif /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N50_00_E037_00_DEM.tif  /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N50_00_E038_00_DEM.tif"
+```
+
+Continuing with s1tbx/microwave-toolbox sync, first engine, readers and datamodel based updates:
+
+Consolidated Finding
+Highest-confidence IW-relevant updates:
+1. Lowercase image-band metadata map keys
+- Upstream commit: 12db283e1
+- ALUs: sentinel1/s1tbx-io/sentinel1/sentinel1_level1_directory.cc
+- Problem: ALUs inserts keys without lowercasing, but later lookups lowercase image names.
+- Likely first fix. Very small and low risk.
+2. Harden SAFE manifest parsing
+- Upstream commits: d8cd6bb39, 73e10e98b
+- ALUs areas: manifest lookup and orbit metadata extraction in sentinel1_level1_directory.cc
+- Needed behavior: support both metadataWrap/xmlData and direct xmlData; tolerate nullable orbit metadata.
+- Keep this as local parser guards, not a datamodel rewrite.
+3. Add annotation/dimension robustness
+- Upstream commit: a8dd51abe
+- ALUs areas: DetermineProductDimensions, tie-point grid creation
+- Needed behavior: annotation-only dimension fallback and invalid/1-pixel tie-point grid guards.
+4. Fix IW tie-point/geocoding robustness
+- Upstream commits: d8353246c, f08897475
+- Items:
+- Anti-meridian longitude handling before tie-point interpolation.
+- Stable band geocoding map keying by prefix/name instead of Band pointer identity.
+- Also inspect ReaderUtils::CreateFineTiePointGrid; one agent flagged that ALUs passes the output vector by value, which can produce zero-filled fine grids.
+5. Improve LUT parsing tolerance
+- ALUs areas: thermal_noise_utils.cc, sentinel1_utils.cc
+- Needed behavior: support both noiseLut and noiseRangeLut, plus tab/general whitespace delimiters.
+- IW-relevant but lower priority than SAFE open/geocoding correctness.
+6. Optional folder listing is conditional
+- Upstream commit: a3ad964c1
+- Avoid globally suppressing listing errors.
+- If needed, add explicit optional-listing behavior for optional metadata folders only.
+7. UTC MJD rounding is narrow/optional
+- Upstream commit: ddf5a79cfc
+- Could be a focused utility fix with a regression test.
+- Do not use it as an excuse to rework the date/time/datamodel layer.
+
 # 28.06.2026
 
 The ["too many resource requested issues"](https://github.com/kptr-juku/ALUs/issues/3) has been studied.
