@@ -1,3 +1,16 @@
+# 12.07.2026
+
+Some sync with the microwave-toolbox has been implemented and the processed results remained identical. This means the updates are mostly datamodel/snap-engine level for generating compatibility ground for future upgrades - RFI, ETAD, etc. See docs/microwave-toolbox-sync-tree.md docs/s1tbx-microwave-toolbox-upgrade-abstract.md for more.
+
+Next time implement E2E for the following datasets:
+* S1C_IW_SLC__1SDV_20260628T155528_20260628T155555_008308_0106FE_42F0.SAFE.zip
+* S1D_IW_SLC__1SDV_20260622T155540_20260622T155607_003351_005E29_9073.SAFE.zip
+* S1A_IW_SLC__1SDV_20260627T155620_20260627T155647_065157_0836A8_D8AA.SAFE.zip
+
+All covering Estonia, relative orbit 160 and combine all active satellites.
+
+
+
 # 03.07.2026
 
 Processing an example of S1D scene worked for coherence out of the box:
