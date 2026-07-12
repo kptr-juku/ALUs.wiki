@@ -9,6 +9,30 @@ Next time implement E2E for the following datasets:
 
 All covering Estonia, relative orbit 160 and combine all active satellites.
 
+Tested one of the ASF burst products:
+```
+./alus-cal -i ~/JRC/ds-garden/S1-SLC/bursts/S1A_IW_SLC__1SSV_20260627T155623_20260627T155623_065157_0836A8_6BA6.SAFE -o ~/JRC/ds-garden/processed -t sigma --dem /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N58_00_E027_00_DEM.tif --dem /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N58_00_E026_00_DEM.tif --dem /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N57_00_E027_00_DEM.tif --dem /home/foo/JRC/ds-garden/AUX/COPDEM/Copernicus_DSM_COG_10_N57_00_E026_00_DEM.tif --polarisation VV
+[2026-07-12 18:37:22.142879] [0x00007294357e9000] [info]    Processing parameters:
+Input product - /home/foo/JRC/ds-garden/S1-SLC/bursts/S1A_IW_SLC__1SSV_20260627T155623_20260627T155623_065157_0836A8_6BA6.SAFE
+Subswath -
+Polarisation - VV
+Calibration type - sigma
+First burst index - 0
+Last burst index - 0
+AOI -
+Write intermediate files - NO
+convert to dB - NO
+
+[2026-07-12 18:37:22.144156] [0x00007294357e9000] [debug]   Start reading the product from input 'N5boost10filesystem4pathE' using the 'N4alus5s1tbx22Sentinel1ProductReaderE' reader class. The subset is '0'.
+[2026-07-12 18:37:22.147908] [0x00007294357e9000] [warning] Sentinel-1 TOPSAR prefix geocoding skipped because first or last subswath band was not found; this is not tested for ALUs, please ensure the processed data products' correctness
+[2026-07-12 18:37:22.148083] [0x00007294357e9000] [debug]   Finish reading the product from input 'N5boost10filesystem4pathE' using the 'N4alus5s1tbx22Sentinel1ProductReaderE' reader class. The time elapsed is 3 milliseconds.
+[2026-07-12 18:37:22.151116] [0x00007294357e9000] [trace]   AbstractProductReader.close(): N4alus5s1tbx22Sentinel1ProductReaderE
+[2026-07-12 18:37:22.659690] [0x00007294357e9000] [error]   Caught an exception
+TOPSAR-SPLIT exception - 'No subswath named 'IW1' found' at :-1
+[2026-07-12 18:37:22.659706] [0x00007294357e9000] [error]   Exiting.
+```
+
+It is connected to the latest changes where guards were added to missing metadata. Warning is seen in the log. Main reason currently seems to be that by default a split operation is run. Next time try to further sync and follow the microwave-toolbox logic for such products. Might be that no special updates are needed, just the current routine by default runs this step while this is not needed.
 
 
 # 03.07.2026
