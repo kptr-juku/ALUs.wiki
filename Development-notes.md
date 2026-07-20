@@ -1,3 +1,10 @@
+# 20.07.2026
+
+1) Run the GRD dataset that was fetched from CDSE - S1A_IW_GRDH_1SDV_20230702T034804_20230702T034833_049239_05EBBE_15A6 - mentioned here https://github.com/cgi-estonia-space/ALUs/issues/39#issuecomment-1676803431
+2) Review the unit test changes and the failed tests
+3) Review the LUT/noise value parsing updates/sync with the microwave-toolbox
+4) If all above correct, then pursue the SNAP vs. ALUs interpretation of the computation values difference
+
 # 12.07.2026
 
 Some sync with the microwave-toolbox has been implemented and the processed results remained identical. This means the updates are mostly datamodel/snap-engine level for generating compatibility ground for future upgrades - RFI, ETAD, etc. See docs/microwave-toolbox-sync-tree.md docs/s1tbx-microwave-toolbox-upgrade-abstract.md for more.
