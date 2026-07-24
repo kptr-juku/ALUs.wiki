@@ -5,6 +5,8 @@
 3) Review the LUT/noise value parsing updates/sync with the microwave-toolbox
 4) If all above correct, then pursue the SNAP vs. ALUs interpretation of the computation values difference
 
+**UPDATE** Done on 24.07.2026 https://github.com/kptr-juku/ALUs/commit/81d5fb6e8cf49ddc278c29ec1111eaff518dd1df
+
 # 12.07.2026
 
 Some sync with the microwave-toolbox has been implemented and the processed results remained identical. This means the updates are mostly datamodel/snap-engine level for generating compatibility ground for future upgrades - RFI, ETAD, etc. See docs/microwave-toolbox-sync-tree.md docs/s1tbx-microwave-toolbox-upgrade-abstract.md for more.
