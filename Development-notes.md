@@ -1,3 +1,8 @@
+# 24.07.2026
+
+Preliminary and basic sync with microwave toolbox done. Should merge to development now and continue with ETAD and burst based products.
+Next time test this issue https://github.com/cgi-estonia-space/ALUs/issues/38
+
 # 20.07.2026
 
 1) Run the GRD dataset that was fetched from CDSE - S1A_IW_GRDH_1SDV_20230702T034804_20230702T034833_049239_05EBBE_15A6 - mentioned here https://github.com/cgi-estonia-space/ALUs/issues/39#issuecomment-1676803431
