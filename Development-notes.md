@@ -1,3 +1,8 @@
+# 02.08.2026
+
+Microwave toolbox syncs were merged with development. Separate workflow for release package creation. Version 1.7 to be published.
+productInfo.json handling done.
+
 # 24.07.2026
 
 Preliminary and basic sync with microwave toolbox done. Should merge to development now and continue with ETAD and burst based products.
