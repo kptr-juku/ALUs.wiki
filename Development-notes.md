@@ -1,3 +1,10 @@
+# 07.08.2026
+
+Published version 1.7
+
+Next actions:
+1) Check the snap-engine/ceres-core/core/dir.cc Exists() - because no productInfo.json was found on CDSE datasets
+
 # 02.08.2026
 
 Microwave toolbox syncs were merged with development. Separate workflow for release package creation. Version 1.7 to be published.
