@@ -1,3 +1,8 @@
+# 09.08.2026
+
+The snap-engine/ceres-core/core/dir.cc Exists() indeed detected productInfo.json int the /eodata mount at CREODIAS incorrectly - https://github.com/kptr-juku/ALUs/pull/9
+The AOI WKTs got normalized (i.e. correct()-ed) since there were errors and missed subswaths for ascending nodes. 
+
 # 07.08.2026
 
 Published version 1.7
