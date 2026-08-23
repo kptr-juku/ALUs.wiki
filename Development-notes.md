@@ -1,3 +1,44 @@
+# 23.08.2026
+
+* HH polarization support to calibration.
+* optional orbit correction for alus-cal and configurable terrain-correction pixel dimensions for calibration/coherence
+* Fixed subswath validation and expanded timeline support to Sentinel-1C/1D
+* Added relative-orbit and orbit direction filtering for coherence timelines
+* Estonia S1A/C/D timeline E2E parity test for alus-coh and alus-coht
+
+Investigated ETAD support heavily. Followed tutorial at https://drive.google.com/file/d/1RYGGYMI-KvxDd_u40dITl-yp8sWQNjw9/view
+Cannot produce interferograms with SNAP 14 because the processing simply halts at 20%. Hence the geolocation correction was investigated only (from which the pixel dimension args were derived for ALUs)
+
+SNAP has noticeable variation of the backscatter values when ETAD is applied - seems like burst based
+
+<img width="1200" height="675" alt="etad-surat-values" src="https://github.com/user-attachments/assets/fd296865-6858-42c4-9748-6d3bbd500c68" />
+
+The geolocation analyze below where the fetched corner reflectors are not exactly in sync with the base satellite map and are shown for guiding purposes
+
+<div align="center"> <img width="683" height="805" alt="image" src="https://github.com/user-attachments/assets/2404e07a-5766-4704-8855-b58d244f4c84" /> </div>
+
+SNAP result without ETAD
+
+<div align="center"> <img width="683" height="805" alt="image" src="https://github.com/user-attachments/assets/8f459e95-e4a7-4933-9a77-86680dc8aba8" /> </div>
+
+SNAP result with ETAD (Shifts to east correctly)
+
+<div align="center"> <img width="683" height="805" alt="image" src="https://github.com/user-attachments/assets/b1114ef0-1c05-40d7-86b5-d6fb80c58dea" /> </div>
+
+ALUs result (no ETAD)
+
+<div align="center"> <img width="683" height="805" alt="image" src="https://github.com/user-attachments/assets/316c28b7-2f0f-4518-a166-10884611bfaf" /> </div>
+
+ALUs has noticeable shift to north
+
+<div align="center"> <img width="840" height="498" alt="alus-surat-shift" src="https://github.com/user-attachments/assets/6844f10e-f79d-46a3-84dd-e0670b1049bd" /> </div>
+
+A little more than one azimuth cell
+
+<div align="center"> <img width="1000" height="610" alt="image" src="https://github.com/user-attachments/assets/f59e82d5-a041-4281-ae1c-afefce1b21ad" /> </div>
+
+
+
 # 09.08.2026
 
 The snap-engine/ceres-core/core/dir.cc Exists() indeed detected productInfo.json int the /eodata mount at CREODIAS incorrectly - https://github.com/kptr-juku/ALUs/pull/9
