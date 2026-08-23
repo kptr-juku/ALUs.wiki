@@ -37,7 +37,19 @@ A little more than one azimuth cell
 
 <div align="center"> <img width="1000" height="610" alt="image" src="https://github.com/user-attachments/assets/f59e82d5-a041-4281-ae1c-afefce1b21ad" /> </div>
 
+It could be related to this https://forum.step.esa.int/t/geolocation-inaccuracy/37504 since ALUs was based on SNAP 9ish back in the day and the SNAP 14 results have improved. This was one of the (loose) targets with the syncs developed, but seems like this should have another focused round of review/development.
 
+In general implementing ETAD is a pretty hefty task. There should be some tools and example datasets created first - for comparison (e.g. coherence should have higher values after ETAD)
+
+Revised to-do list:
+* Burst based product support
+* https://github.com/cgi-estonia-space/ALUs/issues/38
+* Test what happens when specifying burst indices that do not align (and perhaps what happens when not specifying
+secondary ones)
+* Refactor DEPENDENCIES.md file to refer to ALUs-platform
+* Document expectations of the contract amount and how it was accelerated with LLM analysis of the microwave
+toolbox and ALUs repos
+* Another round of sync research, because currently main branch was fetched, but there is v14 branches for snap-engine and microwave-toolbox that have some changes regarding ETAD and NISAR support for example.
 
 # 09.08.2026
 
