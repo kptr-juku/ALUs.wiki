@@ -2,7 +2,7 @@
 
 * HH polarization support to calibration.
 * optional orbit correction for alus-cal and configurable terrain-correction pixel dimensions for calibration/coherence
-* Fixed subswath validation and expanded timeline support to Sentinel-1C/1D
+* Fixed subswath validation and expanded coherence timeline support to Sentinel-1C/1D
 * Added relative-orbit and orbit direction filtering for coherence timelines
 * Estonia S1A/C/D timeline E2E parity test for alus-coh and alus-coht
 
