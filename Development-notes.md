@@ -32,6 +32,8 @@ The command used to produce the result:
 ./alus-cal -i S1A_IW_SLC__1SSH_20230722T083317_20230722T083345_049533_05F4C7_7C1C.SAFE/manifest.safe -o processed/S1A_IW_SLC__1SSH_20230722T083317_20230722T083345_049533_05F4C7_7C1C_split_tnr_Cal_deb_TC_alus.tif --sw IW1 -p HH --bi1 4 --bi2 10 -t sigma --dem Copernicus_DSM_COG_10_S28_00_E149_00_DEM.tif --dem Copernicus_DSM_COG_10_S28_00_E150_00_DEM.tif --dem Copernicus_DSM_COG_10_S27_00_E149_00_DEM.tif --dem Copernicus_DSM_COG_10_S27_00_E150_00_DEM.tif --pixel-dim-m 10
 ```
 
+See the PR https://github.com/kptr-juku/ALUs/pull/12/changes
+
 # 23.08.2026
 
 * HH polarization support to calibration.
