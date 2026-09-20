@@ -1,3 +1,37 @@
+# 20.09.2026
+
+Terrain correction/geo-coordinates fix has been found.
+The SNAP commit that fixes this - https://gitlab.com/senbox-org/microwave-toolbox/-/commit/1315cb49091ef3f1eec59845be742520ba194dca
+All the fix can be contained to topsar_deburst_op.cc only
+
+For example the Surat scene (in the post below) GT before:
+```
+Size is 13479, 15339
+Corner Coordinates:
+Upper Left  ( 149.7435795, -26.4428071) (149d44'36.89"E, 26d26'34.11"S)
+Lower Left  ( 149.7435795, -27.8207330) (149d44'36.89"E, 27d49'14.64"S)
+Upper Right ( 150.9544187, -26.4428071) (150d57'15.91"E, 26d26'34.11"S)
+Lower Right ( 150.9544187, -27.8207330) (150d57'15.91"E, 27d49'14.64"S)
+Center      ( 150.3489991, -27.1317700) (150d20'56.40"E, 27d 7'54.37"S)
+```
+
+SNAP GT:
+```
+Size is 13480, 15341
+Corner Coordinates:
+Upper Left  ( 149.7435399, -26.4426747) (149d44'36.74"E, 26d26'33.63"S)
+Lower Left  ( 149.7435399, -27.8207802) (149d44'36.74"E, 27d49'14.81"S)
+Upper Right ( 150.9544689, -26.4426747) (150d57'16.09"E, 26d26'33.63"S)
+Lower Right ( 150.9544689, -27.8207802) (150d57'16.09"E, 27d49'14.81"S)
+Center      ( 150.3490044, -27.1317275) (150d20'56.42"E, 27d 7'54.22"S)
+```
+
+The current ALUs output GT matches the SNAP one above byte-by-byte - at least for the Surat scene.
+The command used to produce the result:
+```
+./alus-cal -i S1A_IW_SLC__1SSH_20230722T083317_20230722T083345_049533_05F4C7_7C1C.SAFE/manifest.safe -o processed/S1A_IW_SLC__1SSH_20230722T083317_20230722T083345_049533_05F4C7_7C1C_split_tnr_Cal_deb_TC_alus.tif --sw IW1 -p HH --bi1 4 --bi2 10 -t sigma --dem Copernicus_DSM_COG_10_S28_00_E149_00_DEM.tif --dem Copernicus_DSM_COG_10_S28_00_E150_00_DEM.tif --dem Copernicus_DSM_COG_10_S27_00_E149_00_DEM.tif --dem Copernicus_DSM_COG_10_S27_00_E150_00_DEM.tif --pixel-dim-m 10
+```
+
 # 23.08.2026
 
 * HH polarization support to calibration.
