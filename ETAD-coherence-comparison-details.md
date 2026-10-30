@@ -1,24 +1,3 @@
-# 30.10.2026
-
-## Does ETAD phase correction improve coherence?
-
-The earlier working hypothesis was that ETAD-corrected phase should increase coherence.
-That is worth testing, but it is **not a general consequence of applying ETAD**. This note
-records full-scene statistics from matching runs with and without ETAD phase correction.
-An increase, decrease or negligible change must be established with matched results.
-
-### What ALUs actually corrects
-
-The [coherence README](https://github.com/kptr-juku/ALUs/blob/750883f16ca867d4e88bf45e33710373b3b2b3bc/algs/coherence-estimation-routine/README.md#etad-phase-correction-experimental)
-documents phase-only correction: ALUs does not apply ETAD geometric resampling or ETAD
-azimuth corrections. The pair-specific correction in reference geometry is:
-
-```text
-etad_ifg = reference_phase - secondary_phase
-           - secondary_gradient * (reference_height - secondary_height)
-secondary_corrected = secondary * exp(+j * etad_ifg)
-```
-
 This rotation happens before flat-earth correction and coherence-window accumulation.
 It preserves each finite sample's power. Ignoring other processing steps for clarity,
 the magnitude estimator over a fixed window W is:
