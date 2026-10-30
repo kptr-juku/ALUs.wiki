@@ -35,7 +35,7 @@ All output pixels were scanned at full resolution, excluding masks, non-finite v
 and declared NoData (zero). The 34 rasters contain 16,716,525,722 pixels, of which
 8,947,579,194 are valid. Per-raster means range from **0.257374 to 0.601855**;
 the overall valid minimum/maximum are **8.392543549e-09 / 0.998665035**.
-The default run has the same total and valid-pixel counts, with means spanning
+The non-ETAD run has the same total and valid-pixel counts, with means spanning
 **0.257373578–0.601855139**. Neither variant has non-finite pixels or valid values outside [0,1].
 
 ![Mean coherence with and without ETAD over time](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/coherence-means.png)
@@ -49,7 +49,7 @@ The graph connects each pair's average coherence in chronological order, using t
 reference acquisition date on the horizontal axis. Blue is without ETAD; dashed orange
 is with ETAD phase correction. The curves nearly overlap because the changes are small:
 
-- ETAD mean minus default mean ranges from **−0.0000340362 to +0.0000570446**.
+- ETAD mean minus non-ETAD mean ranges from **−0.0000340362 to +0.0000570446**.
 - **17 pairs increase and 17 decrease** (strict signs, not a significance test).
 - The unweighted average of the 34 mean differences is **+0.00000311158**.
 - The largest absolute difference is the 21–26 May pair: **+0.0000570446**.
@@ -62,12 +62,28 @@ mask locations: this is not yet a common-mask pixelwise comparison.
 These results show **no substantial or consistently positive whole-scene mean change**
 for this dataset, consistent with a correction that is smooth within the estimation
 window. They do not prove that every pixel is unchanged, nor rule out local effects.
-Follow-up analysis should compute **ETAD-minus-default differences on mutually valid
+Follow-up analysis should compute **ETAD-minus-non-ETAD differences on mutually valid
 pixels**, inspect difference distributions and stable land-cover ROIs, and group by
 satellite combination and baseline. Spatially correlated pixels are not independent replicates.
 
 - [Full reasoning and per-raster statistics](ETAD-coherence-comparison)
 - [Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
+- [ALUs processing arguments and COPDEM30 usage](ETAD-coherence-comparison#processing-arguments-and-copdem30)
+
+### Non-ETAD raster timeline
+
+![Non-ETAD coherence raster timeline](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif)
+
+[Open the large 1600 × 1200 animation](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif).
+The 34 frames follow acquisition-pair chronology. Each frame shows both acquisition dates,
+satellites, temporal baseline and the full-resolution valid-pixel mean. The moving marker
+on the lower timeline identifies the current pair.
+
+All maps use the same geographic extent and coherence colour scale (0–1). Grey is NoData.
+Display pixels are downsampled using valid-pixel averaging, so this is an illustrative
+overview, not the original raster resolution. Changing footprints reflect pair coverage.
+Playback gives each pair equal time, apart from a pause at the end; it does not represent
+elapsed acquisition time. The source products were read without modification.
 
 Statistics are stored locally as JSONL with provenance and flat CSV for plotting.
 The single temporal comparison graph uses Matplotlib (PNG/SVG). Full-precision differences
@@ -228,7 +244,7 @@ TOPSAR-SPLIT exception - 'No subswath named 'IW1' found' at :-1
 [2026-07-12 18:37:22.659706] [0x00007294357e9000] [error]   Exiting.
 ```
 
-It is connected to the latest changes where guards were added to missing metadata. Warning is seen in the log. Main reason currently seems to be that by default a split operation is run. Next time try to further sync and follow the microwave-toolbox logic for such products. Might be that no special updates are needed, just the current routine by default runs this step while this is not needed.
+It is connected to the latest changes where guards were added to missing metadata. Warning is seen in the log. Main reason currently seems to be that a split operation is run automatically. Next time try to further sync and follow the microwave-toolbox logic for such products. Might be that no special updates are needed, just the current routine automatically runs this step while this is not needed.
 
 
 # 03.07.2026

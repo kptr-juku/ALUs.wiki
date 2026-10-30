@@ -58,6 +58,63 @@ SNAP's ETAD-labelled coherence is not a direct numerical reference for this ALUs
 - The ETAD run has 34 successful completion records and 34 final GeoTIFFs.
 - Outputs are terrain-corrected Float32 coherence in EPSG:4326, with zero declared NoData.
 
+### Processing arguments and COPDEM30
+
+Output metadata identifies **ALUs 1.8.1**. The recorded commands for all 34 pairs use VV, the same
+POEORB directory and the same **17 Copernicus DEM GLO-30 (COPDEM30)** tiles. COPDEM30
+provides the nominal 30 m elevation model for DEM-assisted back-geocoding and terrain
+correction. This is the DEM resolution, not a claim that the output grid has 30 m spacing.
+The output is geographic EPSG:4326, with approximately 0.0001251533° pixel spacing.
+
+Equivalent Bash command, with portable input/output paths:
+
+```bash
+DEM_DIR=/path/to/copdem-30
+ORBIT_DIR=/path/to/poeorb
+REFERENCE=/path/to/reference.SAFE
+SECONDARY=/path/to/secondary.SAFE
+OUTPUT=/path/to/non-ETAD-results
+
+# The directory contains exactly the 17 tiles listed below.
+dem_args=()
+for tile in "$DEM_DIR"/Copernicus_DSM_COG_10_*_DEM.tif; do
+    dem_args+=(--dem "$tile")
+done
+
+alus-coh -r "$REFERENCE" -s "$SECONDARY" -o "$OUTPUT" \
+    -p VV --orbit_dir "$ORBIT_DIR" "${dem_args[@]}" --ll info
+```
+
+For the ETAD run, the otherwise matching command also supplies
+`--etad_ref /path/to/reference-ETAD.SAFE --etad_sec /path/to/secondary-ETAD.SAFE`
+and a separate output directory. These enable the phase-only correction described above.
+All 34 paired command lines were checked: the output path and these two ETAD arguments
+are their only differences.
+
+| Parameter | Recorded argument or effective setting |
+|---|---|
+| Reference / secondary | `-r` / `-s`, chronological neighbouring IW SLC pair |
+| Polarization | `-p VV` |
+| Precise orbits | `--orbit_dir`, POEORB files; orbit interpolation degree 3 |
+| Elevation | 17 repeated `--dem` arguments, COPDEM30 GeoTIFF tiles |
+| Logging | `--ll info` |
+| Swaths / bursts / AOI | No subset arguments; full scenes, IW1/IW2/IW3 |
+| Coherence range window | No explicit override; metadata records `15 15 15` pixels |
+| Coherence azimuth window | No explicit override; metadata records `5 4 4` pixels |
+| Flat-earth phase subtraction | Enabled; metadata `SUBTRACT_FLAT_EARTH_PHASE=YES` |
+| Flat-earth polynomial / sample points | Metadata `SRP_POLYNOMIAL_DEGREE=5`, `SRP_NUMBER_POINTS=501` |
+| Missing-elevation mask | Metadata `BACKGEOCODING_NO_ELEVATION_MASK=YES` |
+| Output | Terrain-corrected Float32 coherence, EPSG:4326, NoData = 0 |
+
+The effective settings above come from all output metadata records; only the arguments
+shown in the command were explicitly passed. The 17 DEM tiles have filenames of the form
+`Copernicus_DSM_COG_10_N47_00_E035_00_DEM.tif` and cover:
+
+- N47: E035, E036, E037, E038, E039
+- N48: E035, E036, E037, E038, E039
+- N49: E035, E036, E037, E038, E039
+- N50: E037, E038
+
 ### Statistics and interpretation
 
 Statistics are computed from **every full-resolution pixel**, not sampled overviews.
@@ -129,7 +186,7 @@ acquisition times, so nominal six-day gaps can round to 5.999 or 6.001 days.
 
 ### Mean coherence with and without ETAD over time
 
-The default run has now also been scanned at full resolution for all 34 pairs. It has
+The non-ETAD run has now also been scanned at full resolution for all 34 pairs. It has
 the same total and valid-pixel counts and no non-finite pixels or valid values outside
 [0,1]. Its per-raster means range from 0.25737357814349854 to 0.6018551394784263.
 
@@ -137,11 +194,11 @@ the same total and valid-pixel counts and no non-finite pixels or valid values o
 
 This single graph connects the average of each raster in chronological order. The
 horizontal axis is the reference acquisition date; each point represents a pair.
-Blue circles show the default run, and dashed orange diamonds show ETAD phase correction.
+Blue circles show the non-ETAD run, and dashed orange diamonds show ETAD phase correction.
 The lines nearly overlap; no artificial offsets or separate scales are applied.
 
 Download the [matched mean-coherence CSV](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
-and [default per-raster statistics](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/default-raster-stats.csv).
+and [non-ETAD per-raster statistics](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/non-ETAD-raster-stats.csv).
 The matched CSV preserves full precision for both means and their difference.
 
 Both SLC identifiers were used for the join. All pairs have identical grid dimensions,
@@ -150,13 +207,13 @@ coherence windows, orbit source/degree, SRP settings, flat-earth and elevation-m
 Valid counts match for all 34 pairs. Each mean still uses its raster's own valid pixels;
 equal counts alone do not establish identical valid-mask locations.
 
-ETAD minus default mean ranges from **−3.403619238e-05 to +5.704459040e-05**.
+ETAD minus non-ETAD mean ranges from **−3.403619238e-05 to +5.704459040e-05**.
 There are **17 positive and 17 negative** differences, counted by strict sign, not a
 significance threshold. The unweighted average difference across pairs is **+3.111580438e-06**.
 The largest absolute change is the 21–26 May pair. These are differences of whole-raster
 means, not mean absolute pixelwise differences.
 
-| Pair | Reference → secondary (2026) | Without ETAD | With ETAD | Difference (ETAD − default) |
+| Pair | Reference → secondary (2026) | Non-ETAD | With ETAD | Difference (ETAD − non-ETAD) |
 |---:|---|---:|---:|---:|
 | 1 | 04-02 → 04-08 | 0.475588709 | 0.475592692 | +3.983e-06 |
 | 2 | 04-08 → 04-14 | 0.436616807 | 0.436616498 | -3.087e-07 |
@@ -198,10 +255,24 @@ increase** in this dataset. Small mixed-sign changes are compatible with a phase
 correction that is nearly constant within each estimation window. Local changes may
 still exist; a scene mean can hide compensating increases and decreases.
 
+### Non-ETAD raster timeline
+
+![Non-ETAD coherence raster timeline](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif)
+
+The 1600 × 1200 animation shows all 34 non-ETAD pairs in chronological order, with
+both dates, satellite combination and temporal baseline. A moving marker follows the
+full-resolution raster mean on the lower timeline. The fixed extent covers the union
+of output grids; the 0–1 colour scale is identical in every frame. Grey denotes NoData.
+Preview cells are valid-pixel averages resampled to a common geographic grid, not
+full-resolution samples. The source rasters are read-only, and the displayed mean comes
+from the full-resolution statistics rather than the averaged preview. Each pair gets
+0.85 seconds, with 2.2 seconds on the final pair before looping. This is illustrative
+playback, not acquisition-time-proportional timing.
+
 ### Interpreting the paired comparison
 
-1. Pair identities and recorded grid/settings checks have passed. Also verify the full
-   processing commands and auxiliary inputs before attributing pixel-level changes solely to ETAD.
+1. Pair identities, recorded grid/settings checks and paired processing-command checks
+   have passed. The auxiliary input paths match between the two variants.
 2. Compare masks and compute differences only on mutually valid pixels. A difference of
    independent whole-scene means is insufficient when valid populations differ.
 3. Report mean/median difference, spread/quantiles and fractions increasing/decreasing,
