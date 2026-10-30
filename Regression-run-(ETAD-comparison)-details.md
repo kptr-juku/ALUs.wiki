@@ -24,14 +24,14 @@ arguments were identical apart from the output directory.
 COPDEM30 supplied the 30 m elevation model for back-geocoding and terrain correction.
 The same 17 tiles covered N47–N49/E035–E039 and N50/E037–E038 in both runs.
 
-## Runtime
+## Performance
 
 On an NVIDIA L40S-24Q, the 34 pairs took **2 h 00 m 52 s with ETAD** and
 **42 m 05 s non-ETAD** (median per pair: **211 s / 81 s**).
 
-About **98% of the additional time** falls within back-geocoding/coregistration,
-whose timer includes ETAD preparation: reading SLC metadata, loading correction
-layers for both acquisitions, and preparing and applying the correction grids.
+About **98% of the additional processing time** is spent in back-geocoding/coregistration.
+ETAD adds SLC metadata reads, correction-layer loading for both acquisitions,
+and preparation and application of the correction grids.
 The loader reopens the same NetCDF file for each of four layers per burst.
 With inputs on `/eodata` (S3FS), these repeated opens are expensive: a small
 layer-read probe was roughly **11× faster from a local copy**, and reusing a

@@ -34,8 +34,8 @@ pairs from 2 April through 30 September 2026. Processing is full-scene VV, IW1/I
 with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Coherence windows are range
 `15 15 15` and azimuth `5 4 4`. Both runs have 34 completed raster results.
 
-Runtime: **2 h 00 m 52 s with ETAD**, **42 m 05 s non-ETAD**;
-median per pair **211 s / 81 s**, respectively. See the [runtime notes](Regression-run-%28ETAD-comparison%29-details#runtime).
+Processing took **2 h 00 m 52 s with ETAD**, **42 m 05 s non-ETAD**;
+median per pair **211 s / 81 s**, respectively. See the [performance notes](Regression-run-%28ETAD-comparison%29-details#performance).
 
 ![Mean coherence with and without ETAD over time](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/coherence-means.png)
 
