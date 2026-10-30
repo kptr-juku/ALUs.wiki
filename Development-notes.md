@@ -25,7 +25,7 @@ interferogram branch, so it is not a direct comparison to ALUs results.
 Targets:
 * Demonstrate that the ALUs can process mixed S1A/C/D coherence baselines
 * Newer IPF versions are supported - 004.03 for the input datasets
-* 35 dataset run for discovering potential bugs (it was "success" see [release 1.8.1]())
+* 35 dataset run for discovering potential bugs (it was "success" see [release 1.8.1](https://github.com/kptr-juku/ALUs/releases/tag/v1.8.1))
 * Showcase the ETAD phase correction influence on coherence
 * Not strictly a scientific run to examine changes on the AOI
 
