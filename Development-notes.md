@@ -53,10 +53,10 @@ satellite combination and baseline. Potentially searching for scenes/dates where
 
 ![Non-ETAD coherence raster timeline](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif)
 
-
-[Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
 [Click to zoom for real size](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif).
 The 34 frames follow acquisition-pair chronology.
+
+[Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
 
 All maps use the same geographic extent and coherence colour scale (0–1). Grey is NoData.
 Display pixels are downsampled using valid-pixel averaging, so this is an illustrative
