@@ -37,7 +37,7 @@ SNAP's ETAD-labelled coherence is not a direct numerical reference for this ALUs
 - The ETAD run has 34 successful completion records and 34 final GeoTIFFs.
 - Outputs are terrain-corrected Float32 coherence in EPSG:4326, with zero declared NoData.
 
-### Processing arguments and COPDEM30
+### Processing arguments
 
 Output metadata identifies **ALUs 1.8.1**. The recorded commands for all 34 pairs use VV, the same
 POEORB directory and the same **17 Copernicus DEM GLO-30 (COPDEM30)** tiles. COPDEM30
@@ -45,24 +45,6 @@ provides the nominal 30 m elevation model for DEM-assisted back-geocoding and te
 correction. This is the DEM resolution, not a claim that the output grid has 30 m spacing.
 The output is geographic EPSG:4326, with approximately 0.0001251533° pixel spacing.
 
-Equivalent Bash command, with portable input/output paths:
-
-```bash
-DEM_DIR=/path/to/copdem-30
-ORBIT_DIR=/path/to/poeorb
-REFERENCE=/path/to/reference.SAFE
-SECONDARY=/path/to/secondary.SAFE
-OUTPUT=/path/to/non-ETAD-results
-
-# The directory contains exactly the 17 tiles listed below.
-dem_args=()
-for tile in "$DEM_DIR"/Copernicus_DSM_COG_10_*_DEM.tif; do
-    dem_args+=(--dem "$tile")
-done
-
-alus-coh -r "$REFERENCE" -s "$SECONDARY" -o "$OUTPUT" \
-    -p VV --orbit_dir "$ORBIT_DIR" "${dem_args[@]}" --ll info
-```
 
 For the ETAD run, the otherwise matching command also supplies
 `--etad_ref /path/to/reference-ETAD.SAFE --etad_sec /path/to/secondary-ETAD.SAFE`
