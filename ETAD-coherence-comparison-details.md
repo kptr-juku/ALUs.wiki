@@ -1,5 +1,3 @@
-# ETAD coherence comparison — processing and results
-
 See the [30 October development note](Development-notes#30102026) for the experiment,
 phase-correction rationale, graphs and conclusions.
 
@@ -17,12 +15,11 @@ arguments were identical apart from the output directory.
 | Elevation | 17 repeated `--dem` arguments, COPDEM30 GeoTIFF tiles |
 | Logging | `--ll info` |
 | Swaths / bursts / AOI | No subset arguments; full scenes, IW1/IW2/IW3 |
-| Coherence range window | 15 pixels for each of IW1/IW2/IW3 |
-| Coherence azimuth window | 5 / 4 / 4 pixels for IW1/IW2/IW3 |
+| Coherence range window | Default; 15 pixels for each of IW1/IW2/IW3 |
+| Coherence azimuth window | Default; 5 / 4 / 4 pixels for IW1/IW2/IW3 |
 | Flat-earth phase subtraction | Enabled |
-| Flat-earth polynomial / sample points | Degree 5 / 501 points |
+| Flat-earth polynomial / sample points | Default: Degree 5 / 501 points |
 | Missing-elevation mask | Enabled |
-| Output | Terrain-corrected Float32 coherence, EPSG:4326, NoData = 0 |
 
 COPDEM30 supplied the 30 m elevation model for back-geocoding and terrain correction.
 The same 17 tiles covered N47–N49/E035–E039 and N50/E037–E038 in both runs.
@@ -33,7 +30,7 @@ Statistics use full-resolution pixels, excluding NoData and invalid values. Mean
 pixel-weighted. Values below are rounded; [CSV](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/etad-raster-stats.csv)
 retains full precision. Temporal baselines are calculated from acquisition times.
 
-| Pair | Reference → secondary (2026) | Satellites | Days | Min | Mean | Max | Valid % |
+| Pair | Reference → secondary (2026) | Satellites | Days | Min | Mean | Max | Overlap % |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 1 | 04-02 → 04-08 | S1C-S1A | 6.001 | 5.676e-06 | 0.475593 | 0.991940 | 32.57 |
 | 2 | 04-08 → 04-14 | S1A-S1C | 5.999 | 1.151e-05 | 0.436616 | 0.993191 | 32.05 |
