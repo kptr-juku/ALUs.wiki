@@ -31,7 +31,7 @@ Targets:
 
 This regression uses 35 S1A/C/D IW SLC scenes on relative orbit 43, forming 34 chronological
 pairs from 2 April through 30 September 2026. Processing is full-scene VV, IW1/IW2/IW3,
-with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Recorded coherence windows are range
+with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Coherence windows are range
 `15 15 15` and azimuth `5 4 4`. Both runs have 34 completed raster results.
 
 ![Mean coherence with and without ETAD over time](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/coherence-means.png)
@@ -57,6 +57,8 @@ satellite combination and baseline. Potentially searching for scenes/dates where
 The 34 frames follow acquisition-pair chronology.
 
 [Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
+
+[Processing parameters and per-pair result tables](ETAD-coherence-comparison-details).
 
 All maps use the same geographic extent and coherence colour scale (0–1). Grey is NoData.
 Display pixels are downsampled using valid-pixel averaging, so this is an illustrative
