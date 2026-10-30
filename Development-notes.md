@@ -34,6 +34,9 @@ pairs from 2 April through 30 September 2026. Processing is full-scene VV, IW1/I
 with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Coherence windows are range
 `15 15 15` and azimuth `5 4 4`. Both runs have 34 completed raster results.
 
+Runtime: **2 h 00 m 52 s with ETAD**, **42 m 05 s non-ETAD**;
+median per pair **211 s / 81 s**, respectively. See the [runtime notes](Regression-run-%28ETAD-comparison%29-details#runtime).
+
 ![Mean coherence with and without ETAD over time](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/coherence-means.png)
 
 The scenes' overlap is about 32% for pairs involving S1A and 68.5% for C/D pairs. Different land covers and
@@ -58,7 +61,7 @@ The 34 frames follow acquisition-pair chronology.
 
 [Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
 
-[Processing parameters and per-pair result tables](ETAD-coherence-comparison-details).
+[Processing parameters and per-pair result tables](Regression-run-%28ETAD-comparison%29-details).
 
 All maps use the same geographic extent and coherence colour scale (0–1). Grey is NoData.
 Display pixels are downsampled using valid-pixel averaging, so this is an illustrative
