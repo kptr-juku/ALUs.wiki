@@ -51,11 +51,11 @@ Further analysis could compute **ETAD-minus-non-ETAD differences on smaller AOIs
 inspect difference distributions and stable land-covers, and group by
 satellite combination and baseline. Potentially searching for scenes/dates where tropospheric influences are the largest.
 
-- [Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
-
 ![Non-ETAD coherence raster timeline](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif)
 
-[Open the large 1600 × 1200 animation](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif).
+
+[Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
+[Click to zoom for real size](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif).
 The 34 frames follow acquisition-pair chronology.
 
 All maps use the same geographic extent and coherence colour scale (0–1). Grey is NoData.
