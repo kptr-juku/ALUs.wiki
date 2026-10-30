@@ -33,10 +33,7 @@ About **98% of the additional processing time** is spent in back-geocoding/coreg
 ETAD adds SLC metadata reads, correction-layer loading for both acquisitions,
 and preparation and application of the correction grids.
 The loader reopens the same NetCDF file for each of four layers per burst.
-With inputs on `/eodata` (S3FS), these repeated opens are expensive: a small
-layer-read probe was roughly **11× faster from a local copy**, and reusing a
-single remote handle also reduced the cost. This supports optimizing ETAD loading;
-the logs do not separate all I/O time from computation.
+Inputs were read from `/eodata` (S3FS).
 
 ## ETAD raster statistics
 
