@@ -1,10 +1,6 @@
 # 30.10.2026
 
-## Does ETAD phase correction improve coherence?
-
-The earlier hypothesis was that ETAD-corrected phase should increase coherence. The
-current ALUs implementation makes this a more specific question: **does the correction
-remove a phase variation within the coherence estimation window?**
+The hypothesis - ETAD-corrected phase should increase coherence.
 
 As described in the [coherence README](https://github.com/kptr-juku/ALUs/blob/750883f16ca867d4e88bf45e33710373b3b2b3bc/algs/coherence-estimation-routine/README.md#etad-phase-correction-experimental),
 ALUs applies ETAD phase corrections to secondary complex samples before coherence
@@ -22,72 +18,49 @@ varying correction can increase coherence if it removes a real residual phase gr
 but it can also decrease it. It cannot recover temporal decorrelation from scene changes.
 Therefore, higher coherence is a hypothesis to test, not an automatic consequence of ETAD.
 The classical SNAP coherence branch uses uncorrected complex samples, unlike its ETAD
-interferogram branch, so it is not a direct numerical reference for this ALUs path.
+interferogram branch, so it is not a direct comparison to ALUs results.
 
-### Temporal mean-coherence comparison
+**Example regression run**
+
+Targets:
+* Demonstrate that the ALUs can process mixed S1A/C/D coherence baselines
+* Newer IPF versions are supported - 004.03 for the input datasets
+* 35 dataset run for discovering potential bugs (it was "success" see [release 1.8.1]())
+* Showcase the ETAD phase correction influence on coherence
+* Not strictly a scientific run to examine changes on the AOI
 
 This regression uses 35 S1A/C/D IW SLC scenes on relative orbit 43, forming 34 chronological
 pairs from 2 April through 30 September 2026. Processing is full-scene VV, IW1/IW2/IW3,
 with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Recorded coherence windows are range
 `15 15 15` and azimuth `5 4 4`. Both runs have 34 completed raster results.
 
-All output pixels were scanned at full resolution, excluding masks, non-finite values
-and declared NoData (zero). The 34 rasters contain 16,716,525,722 pixels, of which
-8,947,579,194 are valid. Per-raster means range from **0.257374 to 0.601855**;
-the overall valid minimum/maximum are **8.392543549e-09 / 0.998665035**.
-The non-ETAD run has the same total and valid-pixel counts, with means spanning
-**0.257373578–0.601855139**. Neither variant has non-finite pixels or valid values outside [0,1].
-
 ![Mean coherence with and without ETAD over time](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/coherence-means.png)
 
-The valid fraction is about 32% for pairs involving S1A and 68.5% for C/D pairs,
-consistent with different common footprints. Means also mix different land covers and
-1/5/6/7-day baselines. Neither the differences between these pairs nor their maxima prove
-an ETAD benefit. Means here are pixel-weighted, not geographic-area-weighted.
+The scenes' overlap is about 32% for pairs involving S1A and 68.5% for C/D pairs. Different land covers and
+1/5/6/7-day baselines were included.
 
-The graph connects each pair's average coherence in chronological order, using the
-reference acquisition date on the horizontal axis. Blue is without ETAD; dashed orange
-is with ETAD phase correction. The curves nearly overlap because the changes are small:
+The graph above connects each pair's average coherence in chronological order. The curves nearly overlap because the changes are small:
 
 - ETAD mean minus non-ETAD mean ranges from **−0.0000340362 to +0.0000570446**.
 - **17 pairs increase and 17 decrease** (strict signs, not a significance test).
 - The unweighted average of the 34 mean differences is **+0.00000311158**.
 - The largest absolute difference is the 21–26 May pair: **+0.0000570446**.
 
-Pairs were joined by both SLC identifiers. Grid dimensions, CRS, geotransforms and the
-recorded processing settings match; valid-pixel counts match in all 34 pairs. Each
-plotted mean uses that raster's own valid pixels. Equal counts do not establish identical
-mask locations: this is not yet a common-mask pixelwise comparison.
+These results show **no substantial or consistently positive whole-scene mean change**.
+Further analysis could compute **ETAD-minus-non-ETAD differences on smaller AOIs**,
+inspect difference distributions and stable land-covers, and group by
+satellite combination and baseline. Potentially searching for scenes/dates where tropospheric influences are the largest.
 
-These results show **no substantial or consistently positive whole-scene mean change**
-for this dataset, consistent with a correction that is smooth within the estimation
-window. They do not prove that every pixel is unchanged, nor rule out local effects.
-Follow-up analysis should compute **ETAD-minus-non-ETAD differences on mutually valid
-pixels**, inspect difference distributions and stable land-cover ROIs, and group by
-satellite combination and baseline. Spatially correlated pixels are not independent replicates.
-
-- [Full reasoning and per-raster statistics](ETAD-coherence-comparison)
 - [Matched mean-coherence CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/coherence-means.csv)
-- [ALUs processing arguments and COPDEM30 usage](ETAD-coherence-comparison#processing-arguments-and-copdem30)
-
-### Non-ETAD raster timeline
 
 ![Non-ETAD coherence raster timeline](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif)
 
 [Open the large 1600 × 1200 animation](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/non-ETAD-coherence-timeline.gif).
-The 34 frames follow acquisition-pair chronology. Each frame shows both acquisition dates,
-satellites, temporal baseline and the full-resolution valid-pixel mean. The moving marker
-on the lower timeline identifies the current pair.
+The 34 frames follow acquisition-pair chronology.
 
 All maps use the same geographic extent and coherence colour scale (0–1). Grey is NoData.
 Display pixels are downsampled using valid-pixel averaging, so this is an illustrative
 overview, not the original raster resolution. Changing footprints reflect pair coverage.
-Playback gives each pair equal time, apart from a pause at the end; it does not represent
-elapsed acquisition time. The source products were read without modification.
-
-Statistics are stored locally as JSONL with provenance and flat CSV for plotting.
-The single temporal comparison graph uses Matplotlib (PNG/SVG). Full-precision differences
-are retained in the CSV rather than exaggerated through offsets or separate vertical scales.
 
 # 20.09.2026
 
