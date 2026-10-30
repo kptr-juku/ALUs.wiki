@@ -1,3 +1,63 @@
+# 30.10.2026
+
+## Operation Vivaldi: does ETAD phase correction improve coherence?
+
+The earlier hypothesis was that ETAD-corrected phase should increase coherence. The
+current ALUs implementation makes this a more specific question: **does the correction
+remove a phase variation within the coherence estimation window?**
+
+As described in the [coherence README](https://github.com/kptr-juku/ALUs/blob/750883f16ca867d4e88bf45e33710373b3b2b3bc/algs/coherence-estimation-routine/README.md#etad-phase-correction-experimental),
+ALUs applies ETAD phase corrections to secondary complex samples before coherence
+accumulation. It does not perform ETAD geometric resampling or azimuth correction:
+
+```text
+etad_ifg = reference_phase - secondary_phase
+           - secondary_gradient * (reference_height - secondary_height)
+secondary_corrected = secondary * exp(+j * etad_ifg)
+```
+
+The rotation preserves sample power. A correction constant across a coherence window
+only rotates the coherent sum and **cannot change coherence magnitude**. A spatially
+varying correction can increase coherence if it removes a real residual phase gradient,
+but it can also decrease it. It cannot recover temporal decorrelation from scene changes.
+Therefore, higher coherence is a hypothesis to test, not an automatic consequence of ETAD.
+The classical SNAP coherence branch uses uncorrected complex samples, unlike its ETAD
+interferogram branch, so it is not a direct numerical reference for this ALUs path.
+
+### First measurements: ETAD-only baseline
+
+Operation Vivaldi uses 35 S1A/C/D IW SLC scenes on relative orbit 43, forming 34 chronological
+pairs from 2 April through 30 September 2026. Processing is full-scene VV, IW1/IW2/IW3,
+with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Recorded coherence windows are range
+`15 15 15` and azimuth `5 4 4`. All 34 ETAD pairs completed successfully.
+
+All output pixels were scanned at full resolution, excluding masks, non-finite values
+and declared NoData (zero). The 34 rasters contain 16,716,525,722 pixels, of which
+8,947,579,194 are valid. Per-raster means range from **0.257374 to 0.601855**;
+the overall valid minimum/maximum are **8.392543549e-09 / 0.998665035**.
+No non-finite pixels or valid values outside [0,1] were found.
+
+![Vivaldi ETAD statistics](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/vivaldi-etad-raster-stats.png)
+
+The valid fraction is about 32% for pairs involving S1A and 68.5% for C/D pairs,
+consistent with different common footprints. Means also mix different land covers and
+1/5/6/7-day baselines. Neither the differences between these pairs nor their maxima prove
+an ETAD benefit. Means here are pixel-weighted, not geographic-area-weighted.
+
+The run without ETAD was still in progress at this first collection. The next comparison
+must match both SLC identifiers, verify identical grids/settings, and compute
+**ETAD-minus-default differences on the intersection of valid masks**. Plot paired means,
+mean differences, scatter and difference distributions, grouped by satellite combination
+and baseline. Inspect stable land-cover ROIs; spatially correlated pixels are not independent
+replicates. Negligible change is plausible when the ETAD phase is smooth within each window.
+
+- [Full reasoning, method and all 34 per-raster statistics](Operation-Vivaldi-ETAD-coherence)
+- [Full-precision CSV for plotting](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/vivaldi-etad-raster-stats.csv)
+
+Statistics are stored locally as JSONL with provenance and flat CSV for plotting.
+Graphs use Matplotlib (PNG/SVG); Pandas can support paired joins once the default results
+are ready. This is a descriptive ETAD baseline, not yet a conclusion that ETAD improves coherence.
+
 # 20.09.2026
 
 Terrain correction/geo-coordinates fix has been found.
