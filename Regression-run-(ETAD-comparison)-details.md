@@ -26,8 +26,8 @@ The same 17 tiles covered N47–N49/E035–E039 and N50/E037–E038 in both runs
 
 ## Performance
 
-On an NVIDIA L40S-24Q, the 34 pairs took **2 h 00 m 52 s with ETAD** and
-**42 m 05 s non-ETAD** (median per pair: **211 s / 81 s**).
+On an NVIDIA L40S-24Q, the 34 pairs took ~**2** hours with ETAD and
+~**42** minutes for non-ETAD (median per pair: **211 s / 81 s**).
 
 About **98% of the additional processing time** is spent in back-geocoding/coregistration.
 ETAD adds SLC metadata reads, correction-layer loading for both acquisitions,
