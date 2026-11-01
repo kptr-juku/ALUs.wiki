@@ -45,8 +45,7 @@ POEORB inputs:
 | CREODIAS VM: NVIDIA L40S-24Q (24 GB), `/eodata` S3FS | 188.27 s | 57.80 s | +130.46 s (+226%) |
 | PC: RTX 5060 Laptop GPU (8 GB), NVMe SSD | **37.10 s** | **30.39 s** | **+6.71 s (+22%)** |
 
-PC measurements on **1 November 2026** used an i7-13650HX, 32 GB RAM and
-ALUs 1.8.1 freshly built from `86e39f94` (RelWithDebInfo, CUDA 12.9).
+PC has Intel i7-13650HX CPU and 32 GB RAM.
 Times are medians of three runs, alternating variant order: ETAD **36.95–45.73 s**,
 non-ETAD **30.18–32.90 s**. Caches were not cleared. CREODIAS VM times are the original
 single-run measurements. This compares the complete platforms, including storage
@@ -62,9 +61,8 @@ not explain ETAD runtime. Both platforms process the same pair and footprint.
 
 On the PC, enabling ETAD added **6.71 s** to the median pair runtime, with **6.60 s**
 of additional coregistration time for ETAD loading, preparation and correction.
-A separate Nsight Systems run measured **0.66 s in the ETAD correction GPU kernel**;
-this excludes host-side ETAD preparation. Profiling was excluded from the benchmark.
-The much larger CREODIAS VM overhead is consistent with the repeated ETAD NetCDF opens
+Profiling with Nsight Systems measured **0.66 s in the ETAD correction GPU kernel**;
+this excludes host-side ETAD preparation. The much larger CREODIAS VM overhead is consistent with the repeated ETAD NetCDF opens
 over S3FS described above; the platform comparison does not isolate I/O from compute.
 
 ## ETAD raster statistics
