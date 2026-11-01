@@ -35,6 +35,38 @@ and preparation and application of the correction grids.
 The loader reopens the same NetCDF file for each of four layers per burst.
 Inputs were read from `/eodata` (S3FS).
 
+### Same pair on two platforms
+
+Full-scene VV, **S1C 2 April → S1A 8 April 2026**, with the same COPDEM30 and
+POEORB inputs:
+
+| Platform / input storage | ETAD | Non-ETAD | ETAD overhead |
+|---|---:|---:|---:|
+| Remote NVIDIA L40S-24Q (24 GB), `/eodata` S3FS | 188.27 s | 57.80 s | +130.46 s (+226%) |
+| Local RTX 5060 Laptop GPU (8 GB), NVMe SSD | **37.10 s** | **30.39 s** | **+6.71 s (+22%)** |
+
+Local measurements on **1 November 2026** used an i7-13650HX, 32 GB RAM and
+ALUs 1.8.1 freshly built from `86e39f94` (RelWithDebInfo, CUDA 12.9).
+Times are medians of three runs, alternating variant order: ETAD **36.95–45.73 s**,
+non-ETAD **30.18–32.90 s**. Caches were not cleared. Remote times are the original
+single-run measurements. This compares the complete platforms, including storage
+and caching, rather than GPU speed alone.
+
+This pair has about **32.6% overlap**, versus roughly **68.5%** for C/D pairs.
+The smaller overlap reduces back-geocoding work and helps explain its shorter
+non-ETAD time: remote medians were **61.2 s for S1A-involving pairs** and
+**83.6 s for C/D pairs**. ETAD group medians were similar, so overlap alone does
+not explain ETAD runtime. Both platforms process the same pair and footprint.
+
+### Cost of ETAD
+
+Locally, enabling ETAD added **6.71 s** to the median pair runtime, with **6.60 s**
+of additional coregistration time for ETAD loading, preparation and correction.
+A separate Nsight Systems run measured **0.66 s in the ETAD correction GPU kernel**;
+this excludes host-side ETAD preparation. Profiling was excluded from the benchmark.
+The much larger remote overhead is consistent with the repeated ETAD NetCDF opens
+over S3FS described above; the platform comparison does not isolate I/O from compute.
+
 ## ETAD raster statistics
 
 Statistics use full-resolution pixels, excluding NoData and invalid values. Means are

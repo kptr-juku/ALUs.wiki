@@ -37,6 +37,11 @@ with Copernicus DEM 30 m, POEORB and ALUs 1.8.1. Coherence windows are range
 Processing took **2 h 00 m 52 s with ETAD**, **42 m 05 s non-ETAD**;
 median per pair **211 s / 81 s**, respectively. See the [performance notes](Regression-run-%28ETAD-comparison%29-details#performance).
 
+A local comparison on 1 November, using an **RTX 5060 Laptop GPU and NVMe inputs**,
+processed the 2–8 April pair in **37.10 s ETAD / 30.39 s non-ETAD** (three-run medians),
+versus **188.27 s / 57.80 s** for that same pair on the remote L40S/S3FS platform.
+ETAD added **6.71 s (+22%) locally**, compared with **130.46 s (+226%) remotely**.
+
 ![Mean coherence with and without ETAD over time](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/coherence-means.png)
 
 The scenes' overlap is about 32% for pairs involving S1A and 68.5% for C/D pairs. Different land covers and
