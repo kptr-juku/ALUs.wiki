@@ -1,0 +1,13 @@
+backend = gpu
+(w, h) = 17352, 17064
+differing pixels = 154357966
+differing pixels = 52.131313%
+zero mismatch pixels = 176865
+avg rel diff = 71171.555948233013623 ppm
+median abs rel diff = 42431.991547346115112 ppm
+max abs rel diff = 22003883.361816406250000 ppm
+writing file: rastcomp-output/local-gpu-wrapped-coherence_clr_diff.tif
+writing file: rastcomp-output/local-gpu-wrapped-coherence_rel_diff.tif
+writing file: rastcomp-output/local-gpu-wrapped-coherence_pixel_diffs.txt
+writing file: rastcomp-output/local-gpu-wrapped-coherence_clr_diff_quicklook.png
+writing file: rastcomp-output/local-gpu-wrapped-coherence_rel_diff_quicklook.png

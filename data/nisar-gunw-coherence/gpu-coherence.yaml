@@ -1,0 +1,79 @@
+runconfig:
+  name: NISAR_INSAR_GPU_WRAPPED_COHERENCE
+  groups:
+    pge_name_group:
+      pge_name: INSAR_L_PGE
+    input_file_group:
+      reference_rslc_file: /home/foo/JRC/ds-garden/NISAR-L1-RSLC/NISAR_L1_PR_RSLC_030_084_D_072_4005_DHDH_A_20260912T005254_20260912T005329_P05023_N_F_J_001.h5
+      secondary_rslc_file: /home/foo/JRC/ds-garden/NISAR-L1-RSLC/NISAR_L1_PR_RSLC_031_084_D_072_4005_DHDH_A_20260924T005254_20260924T005329_P05023_N_F_J_001.h5
+      qa_gunw_input_file: /home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/output/product.h5
+    dynamic_ancillary_file_group:
+      dem_file: /home/foo/JRC/ds-garden/AUX/NISAR/track084-frame072/nisar-dem-v1.2.vrt
+    primary_executable:
+      product_type: GUNW
+    product_path_group:
+      product_path: /home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/output
+      scratch_path: /home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/scratch
+      sas_output_file: /home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/output/product.h5
+      qa_output_dir: /home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/qa
+    debug_level_group:
+      debug_switch: false
+    processing:
+      input_subset:
+        list_of_frequencies:
+          A: [HH]
+      geocode:
+        output_epsg: 32615
+        top_left:
+          y_abs: 3786480.0
+          x_abs: 484560.0
+        bottom_right:
+          y_abs: 3445200.0
+          x_abs: 831600.0
+        output_posting:
+          A:
+            x_posting: 80
+            y_posting: 80
+        wrapped_interferogram:
+          interp_method: BILINEAR
+          output_posting:
+            A:
+              x_posting: 20
+              y_posting: 20
+      troposphere_delay:
+        enabled: false
+      ionosphere_phase_correction:
+        enabled: false
+      dense_offsets:
+        enabled: true
+        window_range: 64
+        window_azimuth: 96
+        half_search_range: 32
+        half_search_azimuth: 32
+        skip_range: 75
+        skip_azimuth: 75
+        correlation_surface_oversampling_factor: 16
+        deramping_method: complex
+      offsets_product:
+        enabled: false
+      rubbersheet:
+        enabled: true
+        polyfitting:
+          enabled: true
+          degree: 2
+          critical_value: 0.1
+          samples_along_range: 200
+          samples_along_azimuth: 200
+      fine_resample:
+        enabled: true
+      crossmul:
+        range_looks: 5
+        azimuth_looks: 6
+    worker:
+      internet_access: false
+      gpu_enabled: true
+      gpu_id: 0
+      intermediate_files_removal_enabled: false
+    logging:
+      path: /home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/scratch/insar.log
+      write_mode: w

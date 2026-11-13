@@ -1,0 +1,170 @@
+{
+  "status": "processing_success_validation_not_production_equivalent",
+  "workflow_seconds": 2800.9860058569902,
+  "stage_timings": [
+    {
+      "stage": "bandpass",
+      "started_utc": "2026-11-08T13:04:59.257310+00:00",
+      "seconds": 0.03498602399486117,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:04:59.292435+00:00"
+    },
+    {
+      "stage": "rdr2geo",
+      "started_utc": "2026-11-08T13:04:59.292772+00:00",
+      "seconds": 1272.3322594769998,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:26:11.625099+00:00"
+    },
+    {
+      "stage": "geo2rdr",
+      "started_utc": "2026-11-08T13:26:11.630171+00:00",
+      "seconds": 254.08643480100727,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:30:25.716776+00:00"
+    },
+    {
+      "stage": "prepare RIFG and GUNW",
+      "started_utc": "2026-11-08T13:30:25.717250+00:00",
+      "seconds": 99.52760095600388,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:32:05.245004+00:00"
+    },
+    {
+      "stage": "coarse resample",
+      "started_utc": "2026-11-08T13:32:05.245459+00:00",
+      "seconds": 230.41718199399475,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:35:55.663117+00:00"
+    },
+    {
+      "stage": "dense offsets",
+      "started_utc": "2026-11-08T13:35:55.669664+00:00",
+      "seconds": 185.47236184000212,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:39:01.142613+00:00"
+    },
+    {
+      "stage": "rubbersheet",
+      "started_utc": "2026-11-08T13:39:01.147874+00:00",
+      "seconds": 367.4920639570046,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:45:08.640552+00:00"
+    },
+    {
+      "stage": "cleanup dense offsets",
+      "started_utc": "2026-11-08T13:45:08.646995+00:00",
+      "seconds": 0.00943343598919455,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:45:08.656808+00:00"
+    },
+    {
+      "stage": "fine resample",
+      "started_utc": "2026-11-08T13:45:08.657473+00:00",
+      "seconds": 196.97227948499494,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:48:25.630327+00:00"
+    },
+    {
+      "stage": "cleanup coarse resample",
+      "started_utc": "2026-11-08T13:48:25.637861+00:00",
+      "seconds": 0.047300047997850925,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:48:25.685702+00:00"
+    },
+    {
+      "stage": "5x6 crossmul",
+      "started_utc": "2026-11-08T13:48:25.686258+00:00",
+      "seconds": 164.4603439920029,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:51:10.146866+00:00"
+    },
+    {
+      "stage": "cleanup coregistration scratch",
+      "started_utc": "2026-11-08T13:51:10.147650+00:00",
+      "seconds": 0.1994637320021866,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:51:10.347445+00:00"
+    },
+    {
+      "stage": "geocode RIFG coherence",
+      "started_utc": "2026-11-08T13:51:10.347998+00:00",
+      "seconds": 29.85366714200063,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:51:40.201790+00:00"
+    },
+    {
+      "stage": "cleanup geocode scratch",
+      "started_utc": "2026-11-08T13:51:40.202377+00:00",
+      "seconds": 0.04048226200393401,
+      "status": "success",
+      "finished_utc": "2026-11-08T13:51:40.243004+00:00"
+    }
+  ],
+  "peak_rss_kib": 23494608,
+  "disk": {
+    "start_free_gib": 325.9185256958008,
+    "minimum_free_gib": 87.3496322631836,
+    "peak_scratch_gib": 238.33079230040312,
+    "rubbersheet_increment_gib": 86.07726327795535
+  },
+  "gpu": {
+    "samples": 556,
+    "max_sm_percent": 100,
+    "average_sm_percent": 53.74640287769784,
+    "max_framebuffer_mib": 6743,
+    "max_temperature_c": 67,
+    "max_power_w": 69
+  },
+  "official_comparison": {
+    "local": "/home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/output/product.h5",
+    "official": "/home/foo/JRC/ds-garden/NISAR-L2-GUNW/NISAR_L2_PR_GUNW_030_084_D_072_031_4000_SH_20260912T005254_20260912T005329_20260924T005254_20260924T005329_P05023_N_F_J_001.h5",
+    "shape": [
+      17064,
+      17352
+    ],
+    "x_coordinates_equal": true,
+    "y_coordinates_equal": true,
+    "common_finite": 154181204,
+    "local_only_finite": 343,
+    "official_only_finite": 176522,
+    "local_mean": 0.5593675419826403,
+    "official_mean": 0.5595410688780198,
+    "bias": -0.00017352689537946205,
+    "mae": 0.030444954889064096,
+    "rmse": 0.04088998238575432,
+    "max_abs_difference": 0.3937986269593239,
+    "correlation": 0.978730246037937,
+    "local_bytes": 801112064
+  },
+  "cpu_regeocode_official_comparison": {
+    "local": "output/product-cpu-geocode.h5",
+    "official": "/home/foo/JRC/ds-garden/NISAR-L2-GUNW/NISAR_L2_PR_GUNW_030_084_D_072_031_4000_SH_20260912T005254_20260912T005329_20260924T005254_20260924T005329_P05023_N_F_J_001.h5",
+    "shape": [
+      17064,
+      17352
+    ],
+    "x_coordinates_equal": true,
+    "y_coordinates_equal": true,
+    "common_finite": 154352496,
+    "local_only_finite": 4695,
+    "official_only_finite": 5230,
+    "local_mean": 0.5592507114802538,
+    "official_mean": 0.5594285645337437,
+    "bias": -0.00017785305349009428,
+    "mae": 0.03045034847678468,
+    "rmse": 0.0408968964182765,
+    "max_abs_difference": 0.44825948774814606,
+    "correlation": 0.978728767810187,
+    "local_bytes": 801112064
+  },
+  "gpu_vs_cpu_geocode": {
+    "common_finite": 154181547,
+    "gpu_only_finite": 0,
+    "cpu_only_finite": 175644,
+    "mae": 6.1159971859102305e-09,
+    "rmse": 1.9875833358535443e-08,
+    "max_abs": 2.0265579223632812e-06
+  },
+  "interpretation": "CPU re-geocoding of the same GPU-generated RIFG retains the ~0.0409 coherence RMSE, while CPU and GPU geocoding agree to ~2e-8 RMSE over common pixels. The production mismatch originates before geocoding in the GPU core chain."
+}
