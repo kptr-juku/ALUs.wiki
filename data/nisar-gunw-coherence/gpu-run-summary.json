@@ -117,8 +117,8 @@
     "max_power_w": 69
   },
   "official_comparison": {
-    "local": "/home/foo/JRC/ds-garden/processed/nisar-20260912-20260924-gpu-wrapped-coherence/output/product.h5",
-    "official": "/home/foo/JRC/ds-garden/NISAR-L2-GUNW/NISAR_L2_PR_GUNW_030_084_D_072_031_4000_SH_20260912T005254_20260912T005329_20260924T005254_20260924T005329_P05023_N_F_J_001.h5",
+    "local": "<OUTPUT_DIR>/product.h5",
+    "official": "<OFFICIAL_GUNW_DIR>/NISAR_L2_PR_GUNW_030_084_D_072_031_4000_SH_20260912T005254_20260912T005329_20260924T005254_20260924T005329_P05023_N_F_J_001.h5",
     "shape": [
       17064,
       17352
@@ -138,8 +138,8 @@
     "local_bytes": 801112064
   },
   "cpu_regeocode_official_comparison": {
-    "local": "output/product-cpu-geocode.h5",
-    "official": "/home/foo/JRC/ds-garden/NISAR-L2-GUNW/NISAR_L2_PR_GUNW_030_084_D_072_031_4000_SH_20260912T005254_20260912T005329_20260924T005254_20260924T005329_P05023_N_F_J_001.h5",
+    "local": "<OUTPUT_DIR>/product-cpu-geocode.h5",
+    "official": "<OFFICIAL_GUNW_DIR>/NISAR_L2_PR_GUNW_030_084_D_072_031_4000_SH_20260912T005254_20260912T005329_20260924T005254_20260924T005329_P05023_N_F_J_001.h5",
     "shape": [
       17064,
       17352
