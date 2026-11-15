@@ -1,0 +1,330 @@
+{
+  "populations": {
+    "own_statistics": "All finite pixels in each layer independently; zeros retained",
+    "pair_statistics": "Pixels finite in both products on an exactly matching grid",
+    "mask": "All integer mask samples, including fill code; separate from covariance validity"
+  },
+  "official": "NISAR_L2_PR_GCOV_030_084_D_072_4005_DHDH_A_20260912T005254_20260912T005329_P05023_N_F_J_001.h5",
+  "local": "gcov.h5",
+  "layers": {
+    "HHHH": {
+      "official": {
+        "finite_count": 618672854,
+        "min": 4.00957603961604e-19,
+        "max": 8053.4375,
+        "mean": 0.2244586614254978,
+        "population_stddev": 1.439313306514732,
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "local": {
+        "finite_count": 618672854,
+        "min": 4.00957603961604e-19,
+        "max": 8053.4375,
+        "mean": 0.22445866137976037,
+        "population_stddev": 1.4393132751412343,
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "common": {
+        "common_finite_count": 618672854,
+        "correlation": 0.9999999999997037,
+        "mae": 8.543149057139126e-09,
+        "rmse": 1.1087479766057482e-06,
+        "max_absolute_difference": 0.015625,
+        "mean_local_minus_official": -4.5737396309882994e-11,
+        "exact_equal_count": 617111298,
+        "relative_error": {
+          "denominator": "abs(official), restricted to >= 1e-8",
+          "excluded_near_zero_count": 437948,
+          "bin_edges": [
+            0,
+            1e-05,
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            "infinity"
+          ],
+          "counts": [
+            617219652,
+            1007376,
+            7877,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "footprint": {
+        "official_finite_local_nan": 0,
+        "local_finite_official_nan": 0,
+        "official_nan": 565705258,
+        "local_nan": 565705258,
+        "official_infinite": 0,
+        "local_infinite": 0
+      }
+    }
+  },
+  "quicklook": {
+    "reduction": "32x32 finite-sample means, including partial edge blocks",
+    "db": "10*log10 of mean linear power; nonpositive means masked only for display",
+    "db_limits": [
+      -25,
+      5
+    ]
+  },
+  "inventory": {
+    "official": {
+      "HHHH": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "float32",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "HVHV": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "float32",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "inputDataExceptionMask": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "uint8",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "listOfCovarianceTerms": {
+        "shape": [
+          2
+        ],
+        "dtype": "|S4",
+        "chunks": null,
+        "compression": null
+      },
+      "listOfPolarizations": {
+        "shape": [
+          2
+        ],
+        "dtype": "|S2",
+        "chunks": null,
+        "compression": null
+      },
+      "mask": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "uint8",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "numberOfLooks": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "float32",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "numberOfSubSwaths": {
+        "shape": [],
+        "dtype": "uint8",
+        "chunks": null,
+        "compression": null
+      },
+      "projection": {
+        "shape": [],
+        "dtype": "uint32",
+        "chunks": null,
+        "compression": null
+      },
+      "rtcGammaToSigmaFactor": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "float32",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "xCoordinateSpacing": {
+        "shape": [],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      },
+      "xCoordinates": {
+        "shape": [
+          34704
+        ],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      },
+      "yCoordinateSpacing": {
+        "shape": [],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      },
+      "yCoordinates": {
+        "shape": [
+          34128
+        ],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      }
+    },
+    "local": {
+      "HHHH": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "float32",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "inputDataExceptionMask": {
+        "shape": [
+          34128,
+          34704
+        ],
+        "dtype": "uint8",
+        "chunks": [
+          512,
+          512
+        ],
+        "compression": "gzip"
+      },
+      "listOfCovarianceTerms": {
+        "shape": [
+          1
+        ],
+        "dtype": "|S4",
+        "chunks": null,
+        "compression": null
+      },
+      "listOfPolarizations": {
+        "shape": [
+          1
+        ],
+        "dtype": "|S2",
+        "chunks": null,
+        "compression": null
+      },
+      "numberOfSubSwaths": {
+        "shape": [],
+        "dtype": "uint8",
+        "chunks": null,
+        "compression": null
+      },
+      "projection": {
+        "shape": [],
+        "dtype": "uint32",
+        "chunks": null,
+        "compression": null
+      },
+      "xCoordinateSpacing": {
+        "shape": [],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      },
+      "xCoordinates": {
+        "shape": [
+          34704
+        ],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      },
+      "yCoordinateSpacing": {
+        "shape": [],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      },
+      "yCoordinates": {
+        "shape": [
+          34128
+        ],
+        "dtype": "float64",
+        "chunks": null,
+        "compression": null
+      }
+    }
+  },
+  "grid": {
+    "official": {
+      "epsg": 32615,
+      "shape": [
+        34128,
+        34704
+      ],
+      "geotransform": [
+        484560.0,
+        10.0,
+        0,
+        3786480.0,
+        0,
+        -10.0
+      ]
+    },
+    "local": {
+      "epsg": 32615,
+      "shape": [
+        34128,
+        34704
+      ],
+      "geotransform": [
+        484560.0,
+        10.0,
+        0,
+        3786480.0,
+        0,
+        -10.0
+      ]
+    },
+    "exact_coordinate_match": true,
+    "local_frequency_groups": [
+      "frequencyA"
+    ]
+  },
+  "mask": {
+    "comparison": "Not applicable: optional mask output disabled in local benchmark"
+  }
+}

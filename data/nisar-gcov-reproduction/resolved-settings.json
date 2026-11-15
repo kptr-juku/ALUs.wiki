@@ -1,0 +1,298 @@
+{
+  "pge_name_group": {
+    "pge_name": "GCOV_L_PGE"
+  },
+  "input_file_group": {
+    "input_file_path": "/data/NISAR-L1-RSLC/NISAR_L1_PR_RSLC_030_084_D_072_4005_DHDH_A_20260912T005254_20260912T005329_P05023_N_F_J_001.h5",
+    "qa_input_file": "/work/nisar-20260912-gcov-reproduction/output/gcov.h5"
+  },
+  "dynamic_ancillary_file_group": {
+    "dem_file": "/data/AUX/NISAR/track084-frame072/nisar-dem-v1.2.vrt",
+    "dem_file_description": "Digital Elevation Model (DEM) for the NASA-ISRO NISAR mission, version 1.2, based on the Copernicus DEM 30-m (2023_1), referenced to the WGS84 ellipsoid. This digital elevation model (DEM) was prepared at the Jet Propulsion Laboratory, California Institute of Technology, under contract with the National Aeronautics and Space Administration, using the Copernicus DEM 30-m COP-DEM_GLO-30-DGED/2023_1 model, provided by the European Space Agency (ESA). The Copernicus DEM 30-m was produced using Copernicus WorldDEM-30  DLR e.V. 2010-2014 and Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organizations in charge of the NISAR mission or the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Users, including those who redistribute, adapt, modify, or combine the data contained in this DEM, must comply with the terms of the Copernicus DEM 30-m License Agreement. For additional information, please refer to https://doi.org/10.5067/NIDEM-1 and https://doi.org/10.5270/ESA-c5d3d65.",
+    "orbit_file": "/data/AUX/NISAR/ORBIT/NISAR_ANC_J_PR_MOE_20260913T132906_20260911T205942_20260913T025942.xml",
+    "tec_file": "/data/AUX/NISAR/TEC/NISAR_ANC_TEC_20260913T211823_20260911T230002_20260912T235952_s015.json"
+  },
+  "product_path_group": {
+    "product_path": "/work/nisar-20260912-gcov-reproduction/output",
+    "scratch_path": "/work/nisar-20260912-gcov-reproduction/scratch",
+    "sas_output_file": "/work/nisar-20260912-gcov-reproduction/output/gcov.h5",
+    "qa_output_dir": "/work/nisar-20260912-gcov-reproduction/output",
+    "product_counter": 1
+  },
+  "output": {
+    "fs_strategy": "page",
+    "fs_page_size": 4194304,
+    "output_gcov_terms": {
+      "format": "HDF5",
+      "compression_enabled": true,
+      "compression_type": "gzip",
+      "compression_level": 1,
+      "chunking_enabled": true,
+      "chunk_size": [
+        512,
+        512
+      ],
+      "shuffle_filtering_enabled": true,
+      "mantissa_nbits": 16
+    },
+    "output_secondary_layers": {
+      "format": "HDF5",
+      "compression_enabled": true,
+      "compression_type": "gzip",
+      "compression_level": 1,
+      "chunking_enabled": true,
+      "chunk_size": [
+        512,
+        512
+      ],
+      "shuffle_filtering_enabled": true,
+      "mantissa_nbits": null
+    }
+  },
+  "primary_executable": {
+    "product_type": "GCOV",
+    "product_version": "1.0.11",
+    "product_doi": "10.5067/NIL2GCOV-P1",
+    "static_layers_data_access": "https://nisar-services.earthdata.nasa.gov/redirect/NISAR_L2_STATIC/{granule_id}.h5",
+    "composite_release_id": "P05023",
+    "processing_type": "PR",
+    "processing_center": "J",
+    "partial_granule_id": "NISAR_L2_PR_GCOV_030_084_D_072_{MODE}_{POLE}_A_{StartDateTime}_{EndDateTime}_P05023_N_F_J_001",
+    "product_accuracy": "N",
+    "data_source": "A"
+  },
+  "debug_level_group": {
+    "debug_switch": false
+  },
+  "worker": {
+    "internet_access": false,
+    "gpu_enabled": true,
+    "gpu_id": 0
+  },
+  "processing": {
+    "input_subset": {
+      "list_of_frequencies": {
+        "A": [
+          "HH"
+        ]
+      },
+      "fullcovariance": false,
+      "symmetrize_cross_pol_channels": false
+    },
+    "dem_download": {
+      "source": null,
+      "top_left": {
+        "x": null,
+        "y": null
+      },
+      "bottom_right": {
+        "x": null,
+        "y": null
+      }
+    },
+    "pre_process": {
+      "azimuth_looks": 1,
+      "range_looks": 1
+    },
+    "rtc": {
+      "output_type": "gamma0",
+      "algorithm_type": "area_projection",
+      "input_terrain_radiometry": "beta0",
+      "rtc_min_value_db": -30,
+      "dem_upsampling": 1,
+      "area_beta_mode": "auto",
+      "output_type_enum": "RtcOutputTerrainRadiometry.GAMMA_NAUGHT",
+      "algorithm_type_enum": "RtcAlgorithm.RTC_AREA_PROJECTION",
+      "input_terrain_radiometry_enum": "RtcInputTerrainRadiometry.BETA_NAUGHT"
+    },
+    "tec_correction": {
+      "use_total_tec_only": false,
+      "ignore_invalid_topside_tec": true,
+      "polyfit_tec_profile": false,
+      "num_sigma": 1.5
+    },
+    "geocode": {
+      "algorithm_type": "area_projection",
+      "apply_rtc": true,
+      "apply_dry_tropospheric_delay_correction": false,
+      "apply_wet_tropospheric_delay_correction": false,
+      "apply_range_ionospheric_delay_correction": true,
+      "apply_azimuth_ionospheric_delay_correction": true,
+      "apply_valid_samples_sub_swath_masking": false,
+      "apply_shadow_masking": false,
+      "memory_mode": "geogrid_and_radargrid",
+      "geogrid_upsampling": 1,
+      "save_nlooks": false,
+      "save_rtc_anf": false,
+      "save_rtc_anf_gamma0_to_sigma0": false,
+      "save_mask": false,
+      "save_dem": false,
+      "save_layover_shadow_mask": false,
+      "save_incidence_angle": false,
+      "save_local_inc_angle": false,
+      "save_projection_angle": false,
+      "save_range_slope": false,
+      "abs_rad_cal": 1,
+      "clip_max": null,
+      "clip_min": null,
+      "upsample_radargrid": false,
+      "output_epsg": 32615,
+      "output_posting": {
+        "A": {
+          "x_posting": 10,
+          "y_posting": 10
+        },
+        "B": {
+          "x_posting": 80,
+          "y_posting": 80
+        }
+      },
+      "y_snap": null,
+      "x_snap": null,
+      "top_left": {
+        "y_abs": null,
+        "x_abs": null
+      },
+      "bottom_right": {
+        "y_abs": null,
+        "x_abs": null
+      },
+      "min_block_size": 8,
+      "max_block_size": 32,
+      "geogrids": {
+        "A": "start X: 484560.000000\nend X: 831600.000000\nstart Y: 3786480.000000\nend Y: 3445200.000000\nspacing X: 10.000000\nspacing Y: -10.000000\nwidth: 34704\nlength: 34128\nepsg: 32615\n"
+      },
+      "memory_mode_enum": "GeocodeMemoryMode.BlocksGeogridAndRadarGrid",
+      "output_mode": "GeocodeOutputMode.AREA_PROJECTION"
+    },
+    "radar_grid_cubes": {
+      "heights": [
+        -1000,
+        -500,
+        0,
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000,
+        6500,
+        7000,
+        7500,
+        8000,
+        8500,
+        9000
+      ],
+      "output_epsg": 32615,
+      "output_posting": {
+        "x_posting": 500,
+        "y_posting": 500
+      },
+      "y_snap": null,
+      "x_snap": null,
+      "top_left": {
+        "y_abs": null,
+        "x_abs": null
+      },
+      "bottom_right": {
+        "y_abs": null,
+        "x_abs": null
+      },
+      "geogrid": "start X: 482000.000000\nend X: 835000.000000\nstart Y: 3789000.000000\nend Y: 3441500.000000\nspacing X: 500.000000\nspacing Y: -500.000000\nwidth: 706\nlength: 695\nepsg: 32615\n"
+    },
+    "calibration_information": {
+      "output_posting": {
+        "x_posting": 1000,
+        "y_posting": 1000
+      },
+      "output_epsg": 32615,
+      "geogrid": "start X: 484000.000000\nend X: 832000.000000\nstart Y: 3787000.000000\nend Y: 3445000.000000\nspacing X: 1000.000000\nspacing Y: -1000.000000\nwidth: 348\nlength: 342\nepsg: 32615\n"
+    },
+    "processing_information": {
+      "output_posting": {
+        "x_posting": 1000,
+        "y_posting": 1000
+      },
+      "output_epsg": 32615,
+      "geogrid": "start X: 484000.000000\nend X: 832000.000000\nstart Y: 3787000.000000\nend Y: 3445000.000000\nspacing X: 1000.000000\nspacing Y: -1000.000000\nwidth: 348\nlength: 342\nepsg: 32615\n"
+    },
+    "geo2rdr": {
+      "threshold": 1e-07,
+      "maxiter": 50
+    },
+    "dem_interpolation_method": "biquintic",
+    "noise_correction": {
+      "apply_correction": false,
+      "correction_type": null
+    },
+    "dem_interpolation_method_enum": "DataInterpMethod.BIQUINTIC"
+  },
+  "ceos_analysis_ready_data": {
+    "estimated_geometric_accuracy_bias_x": null,
+    "estimated_geometric_accuracy_bias_y": null,
+    "estimated_geometric_accuracy_standard_deviation_x": null,
+    "estimated_geometric_accuracy_standard_deviation_y": null
+  },
+  "qa": {
+    "workflows": {
+      "validate": true,
+      "qa_reports": true
+    },
+    "software_config": {
+      "use_cache": true,
+      "delete_qa_scratch_files": true
+    },
+    "validation": {
+      "metadata_luts_fail_if_all_nan": true
+    },
+    "qa_reports": {
+      "backscatter_img": {
+        "linear_units": true,
+        "nlooks_freqa": null,
+        "nlooks_freqb": null,
+        "longest_side_max": 2048,
+        "percentile_for_clipping": [
+          5.0,
+          95.0
+        ],
+        "gamma": 0.5,
+        "nan_color_in_pdf": "blue",
+        "tile_shape": [
+          1024,
+          1024
+        ],
+        "output_individual_pngs": true
+      },
+      "browse_latlon": {
+        "output_browse_latlon": true,
+        "resample": "average"
+      },
+      "histogram": {
+        "decimation_ratio": [
+          8,
+          8
+        ],
+        "backscatter_histogram_bin_edges_range": [
+          -80.0,
+          20.0
+        ],
+        "phase_histogram_y_axis_range": null,
+        "phs_in_radians": true,
+        "tile_shape": [
+          1024,
+          -1
+        ]
+      }
+    }
+  },
+  "logging": {
+    "path": "/work/nisar-20260912-gcov-reproduction/scratch/gcov.log",
+    "write_mode": "w"
+  }
+}

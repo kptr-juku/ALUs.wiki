@@ -25,6 +25,18 @@ and `images/nisar-gpu-official-wrapped-coherence-relative-error.png`.
 - [Coherence-only workflow wrapper](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gunw-coherence/run_gpu_coherence.py)
 - [GPU run summary](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gunw-coherence/gpu-run-summary.json)
 
+## NISAR HH gamma-0 backscatter reproduction
+
+Single CPU run, Frequency A / HH only, 10 m gamma-0; optional secondary outputs disabled.
+
+- [Reproduction notes](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/README.md)
+- [Localized runconfig](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/local-gcov.yaml)
+- [Launcher](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/run.sh) and [disk sampler](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/sample_disk.py)
+- [Full-resolution validator](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/validate_gcov.py)
+- [Run summary](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/run-summary.json) and [statistics](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/data/nisar-gcov-reproduction/statistics.json)
+- [Local HHHH quicklook](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/nisar-gcov-local-hhhh.png)
+- [Official/local comparison](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/nisar-gcov-official-local-hhhh.png) and [absolute difference](https://raw.githubusercontent.com/wiki/kptr-juku/ALUs/images/nisar-gcov-hhhh-difference.png)
+
 ## Final-report references and sources
 
 - [Kick-off meeting notes for CT-EX2026D1431914-101, 5 June 2026](https://github.com/user-attachments/files/34467919/meeting-notes-CT-EX2026D1431914-101-06-05-2026.pdf)

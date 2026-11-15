@@ -1,0 +1,180 @@
+{
+  "status": "processed_and_validated_HH_only",
+  "unit": "nisar-gamma0-hh-20261115T194037",
+  "scope": "Frequency A HH-only gamma0 benchmark using stock GCOV workflow; four optional outputs disabled; metadata and radar-grid cubes retained",
+  "gpu_requested": true,
+  "gpu_used": false,
+  "command": "bash run.sh",
+  "official_equivalence_claimed": false,
+  "optional_outputs": {
+    "save_nlooks": false,
+    "save_mask": false,
+    "save_rtc_anf": false,
+    "save_rtc_anf_gamma0_to_sigma0": false
+  },
+  "memory": {
+    "mode": "geogrid_and_radargrid",
+    "min_block_size_mib": 8,
+    "max_block_size_mib": 32,
+    "MemoryHigh": "18G",
+    "MemoryMax": "24G",
+    "MemorySwapMax": "80G"
+  },
+  "previous_unit": "nisar-gamma0-benchmark-20261115T184652",
+  "schema_valid": true,
+  "frequencies": {
+    "A": [
+      "HH"
+    ]
+  },
+  "exit_status": 0,
+  "wall_seconds": 1933.71,
+  "peak_host_rss_bytes": 19365249024,
+  "output_bytes": 1807745024,
+  "scratch_peak_sampled_allocated_bytes": 4740476928,
+  "software": {
+    "local_isce3": "0.26.0-dev+8a6bf71b0",
+    "official_isce3": "0.25.16"
+  },
+  "free_disk_before_bytes": 263306821632,
+  "free_disk_minimum_sampled_bytes": 257495482368,
+  "stage_timings_seconds": {
+    "RTC-AP": [
+      1137.16,
+      0.597
+    ],
+    "GEO-AP": [
+      1506.6
+    ],
+    "GEO-IN": [
+      354.99,
+      0.498,
+      0.443,
+      0.999,
+      0.408,
+      0.407,
+      0.394,
+      0.407
+    ]
+  },
+  "stage_timing_note": "Measurements are nested; do not sum RTC, GEO-AP, frequency and workflow totals.",
+  "gpu_monitoring": {
+    "samples": 387,
+    "maximum_utilization_percent": 0,
+    "maximum_memory_used_mib": 1
+  },
+  "hardware": {
+    "cpu": "Intel Core i7-13650HX",
+    "OpenMP_threads": 8,
+    "OpenBLAS_threads": 1,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "schema_adaptations": [],
+  "quicklooks": [
+    "quicklooks/hhhh-local.png",
+    "quicklooks/hhhh-official-local.png",
+    "quicklooks/hhhh-difference.png"
+  ],
+  "validation": {
+    "grid": {
+      "official": {
+        "epsg": 32615,
+        "shape": [
+          34128,
+          34704
+        ],
+        "geotransform": [
+          484560.0,
+          10.0,
+          0,
+          3786480.0,
+          0,
+          -10.0
+        ]
+      },
+      "local": {
+        "epsg": 32615,
+        "shape": [
+          34128,
+          34704
+        ],
+        "geotransform": [
+          484560.0,
+          10.0,
+          0,
+          3786480.0,
+          0,
+          -10.0
+        ]
+      },
+      "exact_coordinate_match": true,
+      "local_frequency_groups": [
+        "frequencyA"
+      ]
+    },
+    "HHHH": {
+      "official": {
+        "finite_count": 618672854,
+        "min": 4.00957603961604e-19,
+        "max": 8053.4375,
+        "mean": 0.2244586614254978,
+        "population_stddev": 1.439313306514732,
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "local": {
+        "finite_count": 618672854,
+        "min": 4.00957603961604e-19,
+        "max": 8053.4375,
+        "mean": 0.22445866137976037,
+        "population_stddev": 1.4393132751412343,
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "common": {
+        "common_finite_count": 618672854,
+        "correlation": 0.9999999999997037,
+        "mae": 8.543149057139126e-09,
+        "rmse": 1.1087479766057482e-06,
+        "max_absolute_difference": 0.015625,
+        "mean_local_minus_official": -4.5737396309882994e-11,
+        "exact_equal_count": 617111298,
+        "relative_error": {
+          "denominator": "abs(official), restricted to >= 1e-8",
+          "excluded_near_zero_count": 437948,
+          "bin_edges": [
+            0,
+            1e-05,
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            "infinity"
+          ],
+          "counts": [
+            617219652,
+            1007376,
+            7877,
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "footprint": {
+        "official_finite_local_nan": 0,
+        "local_finite_official_nan": 0,
+        "official_nan": 565705258,
+        "local_nan": 565705258,
+        "official_infinite": 0,
+        "local_infinite": 0
+      }
+    }
+  },
+  "geotiffs": [
+    "output/local-frequencyA-HH-gamma0.tif",
+    "output/official-frequencyA-HH-gamma0.tif"
+  ],
+  "publication": "ALUs wiki File-stash",
+  "report": "GCOV subsection"
+}

@@ -1,0 +1,65 @@
+{
+  "matched_checks": [
+    {
+      "metadata": "parameters/geo2rdr/convergenceThreshold",
+      "official": 1e-07,
+      "local_resolved": 1e-07
+    },
+    {
+      "metadata": "parameters/geo2rdr/maxNumberOfIterations",
+      "official": 50,
+      "local_resolved": 50
+    },
+    {
+      "metadata": "parameters/geocoding/geogridUpsampling",
+      "official": 1.0,
+      "local_resolved": 1
+    },
+    {
+      "metadata": "parameters/geocoding/isSourceDataUpsampled",
+      "official": "False",
+      "local_resolved": "False"
+    },
+    {
+      "metadata": "parameters/isFullCovariance",
+      "official": "False",
+      "local_resolved": "False"
+    },
+    {
+      "metadata": "parameters/noiseCorrectionApplied",
+      "official": "False",
+      "local_resolved": "False"
+    },
+    {
+      "metadata": "parameters/shadowMaskingApplied",
+      "official": "False",
+      "local_resolved": "False"
+    },
+    {
+      "metadata": "parameters/validSamplesSubSwathMaskingApplied",
+      "official": "False",
+      "local_resolved": "False"
+    },
+    {
+      "metadata": "parameters/rtc/outputBackscatterNormalizationConvention",
+      "official": "gamma0",
+      "local_resolved": "gamma0"
+    },
+    {
+      "metadata": "parameters/rtc/inputBackscatterNormalizationConvention",
+      "official": "beta0",
+      "local_resolved": "beta0"
+    },
+    {
+      "metadata": "algorithms/demInterpolation",
+      "official": "biquintic",
+      "local_resolved": "biquintic"
+    }
+  ],
+  "notes": [
+    "Official and local geocoding and RTC algorithms are area projection.",
+    "The dry-tropospheric flag in output metadata is inherited from the shared RSLC; GCOV adds no dry-tropospheric correction.",
+    "TEC flags are satisfactory; the processing log confirms suborbital TEC is used.",
+    "Algorithm/software versions differ; matching exposed settings does not prove raster equivalence."
+  ]
+}
