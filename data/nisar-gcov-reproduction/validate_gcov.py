@@ -138,7 +138,8 @@ def plots(samples, run, extent):
         if term=='HHHH':
             fig,ax=plt.subplots(figsize=(8,8),layout='constrained')
             im=ax.imshow(db[1],vmin=-25,vmax=5,cmap='gray',extent=extent)
-            ax.set(title='Reproduced NISAR GCOV · 12 September 2026 · A/HHHH',xlabel='Easting (km)',ylabel='Northing (km)')
+            ax.set_title('Reproduced NISAR GCOV · 12 September 2026 · A/HHHH')
+            ax.set_axis_off()
             fig.colorbar(im,ax=ax,label='Gamma-0 (dB)',shrink=.8)
             fig.savefig(run/'quicklooks/hhhh-local.png',dpi=150);plt.close(fig)
             fig,axes=plt.subplots(1,2,figsize=(13,7),layout='constrained')
